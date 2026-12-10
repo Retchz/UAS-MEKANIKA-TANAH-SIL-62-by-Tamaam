@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belajar Mekanika Tanah</title>
+<meta name="claude:search" content="Website belajar Mekanika Tanah (SIL2213) berbahasa Indonesia untuk persiapan UTS dan UAS: materi dari nol dengan bahasa sangat sederhana, cheatsheet rumus, kartu hafalan, glosarium, dan aplikasi di teknik sipil dan lingkungan. Ada grafik interaktif (lingkaran Mohr, profil tegangan dengan muka air tanah, kurva Proktor, konsolidasi, lereng) serta kuis teori, generator soal hitungan, dan pembahasan soal langkah demi langkah. Tampilannya berwarna lapisan tanah, mirip buku catatan belajar atau situs kursus interaktif.">
+<meta name="description" content="Belajar Mekanika Tanah dari nol: materi, cheatsheet, hafalan, glosarium, grafik interaktif, aplikasi, latihan soal dan pembahasan UAS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="#beranda"><i></i>Mektan Gampang</a>
+<nav class="tabs" id="tabs">
+<a href="#beranda">Beranda</a>
+<a href="#materi">Materi</a>
+<a href="#cheatsheet">Cheatsheet</a>
+<a href="#hafalan">Hafalan</a>
+<a href="#glosarium">Glosarium</a>
+<a href="#grafik">Grafik interaktif</a>
+<a href="#aplikasi">Aplikasi</a>
+<a href="#latihan">Latihan</a>
+<a href="#soal-lama">Soal + pembahasan</a>
+</nav>
+</div></header>
+<main>
+<section class="view" id="v-beranda">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Mekanika Tanah, dijelaskan seperti ke adik kecil</h1>
+<p class="lead">Semua materi SIL2213 (kuliah + praktikum) dari nol: apa itu tanah, air di dalamnya, kenapa tanah bisa turun, bocor, dan longsor. Lengkap dengan rumus, grafik yang bisa digeser, dan soal UAS yang dibahas langkah demi langkah.</p>
+<div class="cta"><a class="btn" href="#materi">Mulai dari nol</a><a class="btn blue" href="#soal-lama">Soal + pembahasan</a><a class="btn sun" href="#cheatsheet">Cheatsheet</a></div>
+<div class="chips"><span class="chip">17 bab materi</span><span class="chip">46 soal dibahas</span><span class="chip">7 grafik interaktif</span><span class="chip">Generator soal tanpa batas</span></div>
+</div>
+<div class="herofig" id="herofig" aria-label="Penampang tanah: pasir, lanau, lempung, batuan, dengan muka air tanah dan gedung di atasnya"></div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<div class="box warn" style="margin-top:0"><b class="bl">Fokus UAS (kata dosen)</b>
+<p>(1) <b>Muka air tanah dan tegangan di titik A</b> (σ, u, σ'), (2) <b>Diagram Mohr dengan 3 lingkaran</b> (paling banyak hitungan), (3) <b>Piping dan cara mengalirkan air hujan lewat tanah tanpa longsor</b> (teori). Ditambah soal Das 1.1–1.10 dan 14.1–14.10 serta contoh dari slide.</p>
+<p><a href="#soal-lama">Lihat pembahasan semua soal itu</a> · <a href="#grafik">Coba grafiknya</a></p></div>
+
+<h2>Mau ngapain hari ini?</h2>
+<div class="tiles">
+<a class="tile" href="#materi" style="--c:var(--soil)"><b>Materi dari nol</b><span>17 bab, tiap bab ada "bahasa bayi", rumus, prosedur praktikum, dan jebakan ujian.</span></a>
+<a class="tile" href="#cheatsheet" style="--c:var(--clay)"><b>Cheatsheet</b><span>Semua rumus dalam satu halaman, dikelompokkan per topik.</span></a>
+<a class="tile" href="#hafalan" style="--c:#7b4bd1"><b>Kartu hafalan</b><span>Kartu bolak-balik + daftar angka yang wajib nempel di kepala.</span></a>
+<a class="tile" href="#glosarium" style="--c:var(--rock)"><b>Glosarium</b><span>Kamus istilah A–Z, bisa dicari.</span></a>
+<a class="tile" href="#grafik" style="--c:var(--water)"><b>Grafik interaktif</b><span>Geser MAT, ubah lingkaran Mohr, gambar kurva Proktor dan konsolidasi.</span></a>
+<a class="tile" href="#aplikasi" style="--c:var(--leaf)"><b>Aplikasi nyata</b><span>Dipakai di mana di dunia sipil dan lingkungan?</span></a>
+<a class="tile" href="#latihan" style="--c:var(--pink)"><b>Latihan</b><span>Kuis teori + generator soal hitungan dengan angka acak.</span></a>
+<a class="tile" href="#soal-lama" style="--c:#0b6fbf"><b>Soal + pembahasan</b><span>Fokus UAS, Das 1.x, 14.x, dan contoh slide. Buka langkah satu per satu.</span></a>
+</div>
+
+<h2 style="margin-top:36px">Peta materi praktikum</h2>
+<div class="scroll"><table class="tb stack">
+<thead><tr><th>Minggu</th><th>Pokok bahasan</th><th>Parameter utama</th><th>Bab di web ini</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Pendahuluan, pengambilan sampel, kepadatan lapang, kadar air, derajat kejenuhan</td><td>w, γb, γd, S</td><td>Bab 1–2</td></tr>
+<tr><td>2–3</td><td>Berat jenis, analisis ukuran butir, batas Atterberg</td><td>Gs, Cu, Cc, LL, PL, PI, USCS</td><td>Bab 3–6</td></tr>
+<tr><td>4–5</td><td>Proktor dan Sandcone</td><td>wopt, γdmax, γd lapangan</td><td>Bab 7</td></tr>
+<tr><td>6</td><td>Konsolidasi</td><td>Cc, Cr, Cv, p'c, Cα</td><td>Bab 11–12</td></tr>
+<tr><td>7</td><td><b>Ujian praktikum (UTS)</b></td><td></td><td></td></tr>
+<tr><td>9</td><td>Permeabilitas</td><td>k (k₁₅)</td><td>Bab 8</td></tr>
+<tr><td>10–12</td><td>Kuat geser di lab: geser langsung, UCS, triaksial</td><td>c, φ, qu, cu</td><td>Bab 13–14</td></tr>
+<tr><td>13–14</td><td>Kuat geser di lapangan: Needle Penetrometer dan Sondir</td><td>UCS tak langsung, qc, fs, FR</td><td>Bab 15</td></tr>
+<tr><td>15</td><td><b>Ujian praktikum (UAS)</b></td><td></td><td></td></tr>
+<tr><td>16</td><td><b>UAS</b></td><td></td><td>Bab 9, 10, 13 (fokus)</td></tr>
+</tbody></table></div>
+
+<h2 style="margin-top:36px">Cara belajar 3 hari sebelum UAS</h2>
+<div class="grid">
+<div class="card"><h4>Hari 1: Paham</h4><p>Baca Bab 1, 9, 10, 13 di <a href="#materi">Materi</a>. Mainkan grafik <a href="#grafik">tegangan MAT</a> dan <a href="#grafik">Mohr</a> sampai kamu bisa menebak hasilnya sebelum angka muncul.</p></div>
+<div class="card"><h4>Hari 2: Hitung</h4><p>Kerjakan Soal UAS 1A–3C, lalu Das 1.1–1.10 dan 14.1–14.10. Tutup pembahasan, coba sendiri, baru buka langkah satu per satu.</p></div>
+<div class="card"><h4>Hari 3: Hafal + uji</h4><p>Kartu hafalan sampai semua bertanda "hafal". Kuis teori sampai skor ≥ 90%. Generator soal 10 kali per topik.</p></div>
+</div>
+</div></div>
+</section>
+<section class="view" id="v-materi">
+<div class="vhead"><div class="wrap"><h2>Materi dari nol</h2><p>Baca berurutan. Setiap bab: penjelasan bahasa bayi dulu, baru rumus, prosedur praktikum, nilai tipikal, dan jebakan ujian. Rumus bertanda (†) tidak tertulis di slide; itu rumus standar buku teks yang ditambahkan supaya perhitungan lengkap.</p></div></div>
+<div class="band"><div class="wrap side">
+<nav class="toc" id="toc" aria-label="Daftar bab"></nav>
+<div id="chapters">
+
+<article class="chap" id="c0" style="--c:#8a5a3b"><h3><small>Bab 0</small>Kenalan dulu: tanah itu apa?</h3>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Tanah itu seperti <b>semangkuk kelereng kecil</b>. Kelerengnya = butir tanah. Celah di antara kelereng = <b>pori</b>. Pori bisa diisi <b>air</b>, <b>udara</b>, atau keduanya. Jadi tanah selalu punya 3 bagian: <b>butir, air, udara</b>.</p><p>Insinyur sipil peduli tanah karena semua bangunan berdiri di atasnya. Tiga pertanyaan utama: <b>Kuat nggak?</b> (kuat geser) · <b>Bakal turun berapa?</b> (kompresibilitas/konsolidasi) · <b>Air bisa lewat nggak?</b> (permeabilitas).</p></div>
+<h4>Sifat tanah dibagi dua</h4>
+<div class="grid two">
+<div class="card"><b>Sifat fisik</b> (apa tanahnya?)<ul><li>Kadar air</li><li>Kepadatan</li><li>Berat jenis</li><li>Gradasi butiran</li><li>Batas Atterberg</li></ul>→ semuanya dipakai untuk <b>klasifikasi tanah</b>.</div>
+<div class="card"><b>Sifat mekanis</b> (bagaimana tanah berperilaku?)<ul><li>Kompresibilitas (mampat/turun)</li><li>Kuat geser</li><li>Permeabilitas</li></ul></div>
+</div>
+<h4>Parameter tanah dan pemakaiannya (dari slide pertemuan 1)</h4>
+<div class="scroll"><table class="tb stack"><thead><tr><th>Kelompok</th><th>Parameter</th><th>Dipakai untuk</th></tr></thead><tbody>
+<tr><td>Soil properties</td><td>Kadar air w, berat volume γ, berat jenis Gs, angka pori e / porositas n</td><td>Semua hitungan dasar</td></tr>
+<tr><td>Soil classification</td><td>Batas Atterberg (LL, PL), indeks klasifikasi D10, Cu, jenis tanah</td><td>Memilih tanah timbunan, pondasi</td></tr>
+<tr><td>Soil compressibility</td><td>Compression index Cc, compression ratio Cc', Cr, koefisien konsolidasi Cv, koefisien konsolidasi sekunder Cα</td><td>Pondasi, timbunan (embankment): penurunan</td></tr>
+<tr><td>Soil strength</td><td>Modulus tegangan-regangan Es, sudut gesek dalam φ, kohesi c, CBR dan pemadatan</td><td>Stabilitas tanah, daya dukung pondasi, lereng</td></tr>
+<tr><td>Soil permeability</td><td>Koefisien permeabilitas / konduktivitas hidrolik k</td><td>Soil–water: rembesan, drainase, bendungan</td></tr>
+<tr><td>Chemical content</td><td>pH, ignition loss (kadar organik), electrical conductivity</td><td>Lingkungan (environmental)</td></tr>
+</tbody></table></div>
+<h4>Satuan yang sering dipakai</h4>
+<div class="kv"><span>kPa = kN/m²</span><span>γw = 9,81 kN/m³ (≈ 10)</span><span>ρw = 1 g/cm³</span><span>1 kg/cm² ≈ 98,1 kPa ≈ 100 kPa</span><span>γ (kN/m³) × h (m) = kPa</span><span>koma = desimal</span></div>
+</article>
+
+<article class="chap" id="c1" style="--c:#c8552b"><h3><small>Bab 1</small>Hubungan fase: butir, air, udara</h3>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Bayangkan sebotol kelereng (butir) yang sebagian celahnya diisi air. Kita mau tahu: berapa banyak celahnya (<b>e</b>), berapa banyak airnya dibanding butir (<b>w</b>), seberapa penuh celah terisi air (<b>S</b>), dan berapa berat sebongkah tanah per volume (<b>γ</b>).</p><p><b>Trik paling ampuh:</b> anggap volume butir V<sub>s</sub> = 1. Maka volume pori = e, volume total = 1 + e. Semua rumus muncul dari gambar ini.</p></div>
+<figure class="pic"><img src="img/g16.webp" alt="Diagram fase tanah" loading="lazy"><figcaption>Diagram fase tanah: anggap Vs = 1, maka Vv = e dan V = 1 + e.</figcaption></figure>
+<h4>Definisi</h4>
+<span class="f">w = W<sub>w</sub> / W<sub>s</sub> × 100% <small>kadar air: berat air dibagi berat butir KERING (bukan berat total!)</small></span>
+<span class="f">e = V<sub>v</sub> / V<sub>s</sub> ;  n = V<sub>v</sub> / V = e / (1 + e) ;  e = n / (1 − n)</span>
+<span class="f">S = V<sub>w</sub> / V<sub>v</sub> ;  rumus emas: <mark>S · e = w · G<sub>s</sub></mark></span>
+<h4>Berat volume</h4>
+<span class="f">γ<sub>d</sub> = G<sub>s</sub>·γ<sub>w</sub> / (1 + e) = γ / (1 + w)</span>
+<span class="f">γ (lembap) = (1 + w)·G<sub>s</sub>·γ<sub>w</sub> / (1 + e) = (G<sub>s</sub> + S·e)·γ<sub>w</sub> / (1 + e)</span>
+<span class="f">γ<sub>sat</sub> = (G<sub>s</sub> + e)·γ<sub>w</sub> / (1 + e) ;  γ' = γ<sub>sat</sub> − γ<sub>w</sub> <small>γ' = berat volume terendam (dipakai di bawah muka air tanah)</small></span>
+<span class="f">γ<sub>zav</sub> = G<sub>s</sub>·γ<sub>w</sub> / (1 + w·G<sub>s</sub>) <small>zero air void (S = 100%), garis batas di grafik Proktor</small></span>
+<span class="f">D<sub>r</sub> = (e<sub>maks</sub> − e) / (e<sub>maks</sub> − e<sub>min</sub>) <small>kerapatan relatif pasir: 0 = paling lepas, 1 = paling padat</small></span>
+<div class="box tips"><b class="bl">Jebakan ujian</b><ul><li>Jenuh berarti S = 1 → e = w·Gs. Kering berarti S = 0, w = 0.</li><li>Jika diketahui γ dan w, selalu hitung γd dulu: γd = γ/(1+w). Lalu e dari γd.</li><li>w boleh lebih dari 100% (lempung lunak/gambut), S tidak boleh lebih dari 100%.</li><li>Gs tidak punya satuan. γ dalam kN/m³, ρ dalam g/cm³ (ρ × 9,81 = γ).</li></ul></div>
+<p class="note">Coba di <a href="#grafik">Grafik → Kalkulator fase tanah</a>. Latihan: Das 1.1–1.5.</p>
+</article>
+
+<article class="chap" id="c2" style="--c:#a8401c"><h3><small>Bab 2</small>Ambil sampel, kadar air, kepadatan lapang</h3>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Sebelum memeriksa tanah, kita harus "mencuplik" tanahnya dulu, seperti dokter mengambil sampel darah. Ada tanah yang boleh diacak-acak (terganggu), ada yang harus utuh seperti aslinya (tak terganggu).</p></div>
+<h4>Pengeboran tangan (hand bor)</h4>
+<p><b>Tujuan:</b> mengambil sampel dan mengidentifikasi sifat tanah per lapisan.</p>
+<ol><li>Pasang alat bor, posisikan di permukaan tanah.</li><li>Putar stang sampai mata bor masuk <b>20 cm</b>, sambil ambil sampel terganggu.</li><li>Ambil sampel <b>core cutter</b>.</li><li>Ganti mata bor dengan <b>tabung sampel</b>, tekan stang sampai tabung penuh (~<b>60 cm</b>).</li><li>Ulangi sampai kedalaman <b>100 cm</b>.</li><li>Tambah sampel terganggu <b>3–5 kg</b>.</li></ol>
+<div class="scroll"><table class="tb"><thead><tr><th>Kedalaman (m)</th><th>Kode</th><th>Artinya</th><th>Dipakai untuk</th></tr></thead><tbody>
+<tr><td>0,0–0,2</td><td>D</td><td>Disturbed (terganggu)</td><td>Berat jenis, klasifikasi</td></tr>
+<tr><td>0,2–0,4</td><td>CC</td><td>Core cutter</td><td>Kepadatan + kadar air</td></tr>
+<tr><td>0,4–1,0</td><td>UD</td><td>Undisturbed (tak terganggu, tabung)</td><td>Disimpan: konsolidasi, geser</td></tr>
+<tr><td>1,0–1,5</td><td>D</td><td>Disturbed</td><td>Klasifikasi tambahan</td></tr>
+</tbody></table></div>
+<p><b>Persiapan per kelompok:</b> 1 tabung bor, 2 core cutter (CC), 2 plastik 3 kg. Sampel tabung disimpan (undisturbed), CC untuk kepadatan lalu kadar air, sampel plastik (disturbed) untuk berat jenis dan klasifikasi (minggu 2).</p>
+<h4>Kadar air (JIS A1203)</h4>
+<p><b>Tujuan:</b> menentukan kadar air asli tanah. <b>Alat:</b> sampel dari core cutter/hand bor, oven.</p>
+<ol><li>Siapkan <b>3 wadah</b> (cawan), timbang → M1.</li><li>Isi tanah, timbang → M2.</li><li>Oven <b>24 jam</b>.</li><li>Dinginkan di <b>desikator</b> sampai suhu tetap, timbang → M3.</li><li>Hitung kadar air = berat air / berat tanah kering.</li></ol>
+<span class="f">w = (M2 − M3) / (M3 − M1) × 100% (†)</span>
+<h4>Kepadatan lapang (core cutter)</h4>
+<p><b>Tujuan:</b> menentukan kepadatan lapang (bulk density) dan kepadatan kering (dry density). <b>Alat:</b> 2 sampel core cutter, oven.</p>
+<ol><li>Timbang core cutter + tanah dari lapangan → M1.</li><li>Oven 24 jam, timbang → M2.</li><li>Bersihkan CC, ukur dimensinya → volume V.</li><li>Hitung kepadatan asli dan kepadatan kering.</li></ol>
+<span class="f">γ<sub>b</sub> = (berat tanah basah) / V ;  γ<sub>d</sub> = (berat tanah kering) / V = γ<sub>b</sub> / (1 + w) (†) <small>berat CC kosong harus dikurangkan dulu</small></span>
+<div class="box tips"><b class="bl">Catatan slide</b><p>Minimal <b>2 sampel</b>. Kerjakan hati-hati agar butir tidak hilang. Setiap akhir praktikum, data wajib disetujui asisten; setiap kelompok wajib asistensi minimal 1 kali per minggu.</p></div>
+</article>
+
+<article class="chap" id="c3" style="--c:#7b4bd1"><h3><small>Bab 3</small>Berat jenis butir (Gs)</h3>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Gs menjawab: "butir tanah ini berapa kali lebih berat dari air dengan volume yang sama?" Pasir kuarsa sekitar 2,65 kali. Caranya: masukkan tanah ke botol kecil (<b>piknometer</b>), isi air, dan lihat berapa air yang "terusir" oleh butir.</p></div>
+<p><b>Acuan:</b> JIS A1202. <b>Alat:</b> piknometer, porselen, ayakan, kompor pemanas, termometer, oven. <b>Bahan:</b> tanah lolos saringan <b>No. 4 (4,75 mm)</b>, ±<b>15 g</b> per pengujian.</p>
+<ol><li>Bersihkan dan keringkan piknometer, timbang dengan tutupnya → <b>Ma</b>.</li><li>Haluskan tanah, ayak No. 4, oven (H−1), dinginkan di desikator, masukkan ±15 g, timbang → <b>Mb</b>.</li><li>Isi air ±10 cc (tanah terendam, 1/3 isi), diamkan <b>2–12 jam</b> sampai terdispersi.</li><li>Tambah air distilasi sampai ½–¾ penuh.</li><li>Keluarkan udara terperangkap dengan <b>vakum atau perebusan</b>.</li><li>Tambah air sampai penuh, timbang → <b>Mc</b>, ukur suhu <b>T</b>.</li><li>Kosongkan, isi air saja sampai penuh, timbang → <b>Md</b>, ukur suhu <b>t</b>.</li></ol>
+<span class="f">G<sub>s</sub> = (Mb − Ma) / [(Mb − Ma) − (Mc − Md)] (†) ;  G<sub>s20</sub> = G<sub>s</sub> · K <small>K = faktor koreksi suhu ke 20 °C (kalibrasi suhu)</small></span>
+<div class="kv"><span>Pasir 2,65–2,67</span><span>Lempung 2,6–2,9</span><span>Organik &lt; 2,6</span></div>
+<div class="box tips"><b class="bl">Kenapa harus direbus/divakum?</b><p>Gelembung udara yang menempel di butir ikut "mengusir" air, jadi volume butir terbaca terlalu besar → Gs terlalu kecil.</p></div>
+</article>
+
+<article class="chap" id="c4" style="--c:#e88a3a"><h3><small>Bab 4</small>Gradasi butir (analisis saringan)</h3>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Kita menyaring tanah dengan tumpukan ayakan dari lubang besar ke kecil, seperti memilah kerikil, pasir, dan debu. Hasilnya grafik "berapa persen yang lolos" untuk tiap ukuran. Tanah <b>bergradasi baik</b> = punya semua ukuran (yang kecil mengisi celah yang besar), jadi bisa dipadatkan rapat.</p></div>
+<p><b>Acuan:</b> ASTM D6913 (saringan); ASTM D7928 (hidrometer, untuk butir halus). <b>Tujuan:</b> klasifikasi tanah, grafik ukuran butir, parameter Cu dan Cc.</p>
+<ol><li>Siapkan <b>200 g</b> tanah lolos No. 10, <b>kering udara (bukan oven)</b> dan digerus.</li><li>Ayak dengan sieve shaker <b>10 menit</b> kecepatan konstan.</li><li>Timbang tanah tertahan di tiap saringan dan pan.</li><li>Bandingkan total tertahan dengan berat awal.</li><li>Grafik: diameter (mm, <b>skala log</b>, absis) vs <b>% lolos kumulatif</b> (ordinat).</li><li>Tentukan Cu, Cc, dan kualitas gradasi.</li></ol>
+<span class="f">C<sub>u</sub> = D<sub>60</sub> / D<sub>10</sub> ;  C<sub>c</sub> = D<sub>30</sub>² / (D<sub>10</sub> · D<sub>60</sub>) (†) <small>D10 = ukuran yang 10% butir lebih kecil darinya (ukuran efektif)</small></span>
+<div class="box ok"><b class="bl">Syarat bergradasi baik (W)</b><p>Kerikil: Cu ≥ 4 <b>dan</b> 1 ≤ Cc ≤ 3. Pasir: Cu ≥ 6 <b>dan</b> 1 ≤ Cc ≤ 3. Kalau salah satu gagal → bergradasi buruk (P).</p></div>
+<div class="scroll"><table class="tb"><thead><tr><th>Saringan</th><th>Bukaan</th><th>Batas</th></tr></thead><tbody>
+<tr><td>No. 4</td><td class="n">4,75 mm</td><td>kerikil / pasir</td></tr><tr><td>No. 10</td><td class="n">2,00 mm</td><td>pasir kasar</td></tr><tr><td>No. 40</td><td class="n">0,425 mm</td><td>bahan uji Atterberg</td></tr><tr><td>No. 200</td><td class="n">0,075 mm</td><td>pasir / butir halus (lanau+lempung)</td></tr></tbody></table></div>
+</article>
+
+<article class="chap" id="c5" style="--c:#b5543a"><h3><small>Bab 5</small>Batas Atterberg (LL, PL, PI)</h3>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Lempung itu seperti adonan. Sedikit air → keras dan retak (padat). Tambah air → bisa dibentuk seperti plastisin (plastis). Kebanyakan air → lembek mengalir seperti bubur (cair). <b>PL</b> = batas antara retak dan plastis. <b>LL</b> = batas antara plastis dan cair. <b>PI</b> = lebar "zona plastisin".</p></div>
+<div class="kv"><span>Padat</span><span>→ SL (batas susut)</span><span>Semi padat</span><span>→ PL</span><span>Plastis</span><span>→ LL</span><span>Cair</span></div>
+<h4>Batas cair, LL (JIS A1205, alat Casagrande)</h4>
+<p><b>Alat:</b> set Casagrande, saringan No. 40, oven. <b>Bahan:</b> tanah lolos No. 40 ±100 g (kering udara).</p>
+<ol><li>Atur tinggi jatuh cawan <b>1 cm</b>.</li><li>Campur tanah dengan air sedikit demi sedikit (15–20 mL) sampai adonan lembut.</li><li>Masukkan ke cawan, ratakan.</li><li>Buat alur lurus di tengah (lebar ±½ inci) dengan pembarut.</li><li>Putar tuas <b>2 putaran/detik</b>, catat jumlah ketukan sampai alur <b>bersentuhan</b>.</li><li>Ketukan harus <b>15–40</b>. Uji kadar air. Plot log ketukan vs kadar air.</li></ol>
+<span class="f">LL = kadar air pada <mark>25 ketukan</mark> (dibaca dari grafik "flow curve") (†)</span>
+<h4>Batas plastis, PL</h4>
+<p><b>Alat:</b> pelat kaca, saringan, oven. <b>Bahan:</b> lolos No. 40, 15–20 g.</p>
+<ol><li>Aduk tanah + air sampai plastis (mudah dibentuk bola, tidak lengket).</li><li>Bentuk bola ±8 g, giling di pelat kaca dengan jari sampai batang berdiameter rata.</li><li>Jika sudah Ø ~3 mm tapi masih licin, potong 6–8 bagian, remas lagi, giling lagi.</li><li>Ulangi sampai batang <b>mulai retak saat Ø 3 mm</b>.</li><li>Masukkan ke cawan, tutup, uji kadar airnya = PL.</li></ol>
+<span class="f">PI = LL − PL ;  Garis A: PI = 0,73 (LL − 20) ;  Garis U: PI = 0,9 (LL − 8) (†)</span>
+<div class="box tips"><b class="bl">Ingat</b><p>Indeks cair LI = (w − PL)/PI: LI &lt; 0 → keras, 0–1 → plastis, &gt; 1 → seperti cair (sensitif). Aktivitas A = PI / (% lempung &lt; 2 μm): montmorillonite paling aktif (mudah kembang-susut). (†)</p></div>
+</article>
+
+<article class="chap" id="c6" style="--c:#5a3a2a"><h3><small>Bab 6</small>Klasifikasi tanah: USCS dan AASHTO</h3>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Klasifikasi itu seperti memberi "nama marga" ke tanah berdasarkan ukuran butir dan sifat plastisnya. Dua huruf USCS: huruf pertama = jenisnya (G kerikil, S pasir, M lanau, C lempung, O organik, Pt gambut), huruf kedua = sifatnya (W gradasi baik, P gradasi buruk, L plastisitas rendah, H tinggi).</p></div>
+<h4>USCS (ASTM D2487)</h4>
+<ol><li>Lihat % lolos No. 200 (F200). <b>&lt; 50%</b> → butir kasar. <b>≥ 50%</b> → butir halus.</li><li><b>Butir kasar:</b> kerikil (G) bila &gt; 50% fraksi kasar tertahan No. 4; selain itu pasir (S).<ul><li>F200 &lt; 5% → W atau P (dari Cu, Cc): GW, GP, SW, SP.</li><li>F200 &gt; 12% → M atau C dari sifat butir halusnya: GM, GC, SM, SC.</li><li>5–12% → simbol ganda (mis. SP-SM).</li></ul></li><li><b>Butir halus:</b> LL &lt; 50 → L; LL ≥ 50 → H. Di atas garis A (dan PI &gt; 7) → C; di bawah garis A (atau PI &lt; 4) → M. Hasil: CL, CH, ML, MH (zona 4–7 di atas garis A: CL-ML).</li><li>Nama kelompok butir halus: tertahan No. 200 15–29% → "… dengan pasir"; ≥ 30% → "… kepasiran (sandy)".</li></ol>
+<p class="note">Coba titik (LL, PI) di <a href="#grafik">Grafik → Bagan plastisitas</a>.</p>
+<h4>AASHTO</h4>
+<ul><li>F200 ≤ 35% → bahan granular: A-1-a (No.10 ≤ 50, No.40 ≤ 30, No.200 ≤ 15, PI ≤ 6), A-1-b (No.40 ≤ 50, No.200 ≤ 25, PI ≤ 6), A-3 (No.40 &gt; 50, No.200 ≤ 10, NP), A-2-4/5/6/7 menurut LL (≤ 40 / ≥ 41) dan PI (≤ 10 / ≥ 11).</li><li>F200 &gt; 35% → lanau-lempung: A-4 (LL ≤ 40, PI ≤ 10), A-5 (LL ≥ 41, PI ≤ 10), A-6 (LL ≤ 40, PI ≥ 11), A-7 (LL ≥ 41, PI ≥ 11). A-7-5 bila PI ≤ LL − 30, A-7-6 bila PI &gt; LL − 30.</li></ul>
+<span class="f">GI = (F200 − 35)[0,2 + 0,005(LL − 40)] + 0,01(F200 − 15)(PI − 10) <small>A-2-6 dan A-2-7: hanya suku kedua. GI negatif → 0, bulatkan. A-1, A-3, A-2-4, A-2-5 → GI = 0. Makin besar GI, makin jelek untuk subgrade jalan.</small></span>
+</article>
+
+<article class="chap" id="c7" style="--c:#e0a000"><h3><small>Bab 7</small>Pemadatan: Proktor dan Sandcone</h3>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Memadatkan tanah = memaksa butir merapat dengan cara ditumbuk. Air bekerja seperti <b>sabun pelumas</b>: sedikit air membuat butir mudah bergeser dan rapat. Tapi kalau kebanyakan, air malah <b>mengambil tempat</b> butir, jadi kepadatan turun lagi. Ada satu kadar air "pas" = <b>w optimum</b>, yang memberi kepadatan kering <b>maksimum</b>.</p></div>
+<p>Alur kerja di proyek: tanah diambil di <b>quarry</b> → dipadatkan di lapangan → <b>Proktor</b> di lab menentukan target → <b>Sandcone</b> mengecek hasil di lapangan.</p>
+<h4>Uji Proktor</h4>
+<p><b>Tujuan:</b> menentukan w<sub>opt</sub> dan γ<sub>dmax</sub>. <b>Standar</b> diusulkan R.R. Proctor (1933), ASTM D698 / AASHTO T-99. <b>Modifikasi</b> dikembangkan US Army Corps of Engineers untuk landasan pesawat, ASTM D1557 / AASHTO T-180.</p>
+<div class="scroll"><table class="tb"><thead><tr><th>Parameter</th><th>Cara A</th><th>Cara B</th><th>Cara C</th><th>Cara D</th></tr></thead><tbody>
+<tr><td>Silinder</td><td>kecil</td><td>besar</td><td>kecil</td><td>besar</td></tr>
+<tr><td>Material lewat saringan</td><td>No. 4</td><td>No. 4</td><td>¾"</td><td>¾"</td></tr>
+<tr><td>Tumbukan tiap lapis</td><td>25</td><td>56</td><td>25</td><td>56</td></tr>
+<tr><td>Bahan siap tumbuk (standar, 3 lapis, penumbuk standar)</td><td>2,7 kg</td><td>6,4 kg</td><td>4,5 kg</td><td>10 kg</td></tr>
+<tr><td>Bahan siap tumbuk (modifikasi, 5 lapis, penumbuk berat)</td><td>3,2 kg</td><td>7,3 kg</td><td>5,4 kg</td><td>11,3 kg</td></tr>
+</tbody></table></div>
+<div class="kv"><span>Standar: penumbuk 2,5 kg, jatuh 30,5 cm, 3 lapis</span><span>Modifikasi: 4,54 kg, jatuh 45,7 cm, 5 lapis (†)</span><span>Energi standar ≈ 600 kN·m/m³, modifikasi ≈ 2700 kN·m/m³</span></div>
+<p><b>Peralatan:</b> silinder sampel, alas, silinder perpanjangan (collar), hammer, extruder.</p>
+<ol><li>Tanah kering udara, saring No. 4.</li><li>Ukur dimensi dan berat silinder (tanpa dasar), hitung volume. Rangkai alat.</li><li>Isi tanah ±1/3 volume, tumbuk <b>25 kali</b> merata (lapis 1).</li><li><b>Gurat</b> permukaan sebelum lapis berikutnya. Ulangi untuk lapis 2 dan 3.</li><li>Lepas collar dan alas, ratakan permukaan, timbang.</li><li>Keluarkan tanah, ambil sampel kadar air.</li><li>Kembalikan sisa tanah, tambah <b>100 mL air</b>, aduk.</li><li>Ulangi 3–7 sampai <b>6 kali</b> (atau tanah sudah sangat encer).</li></ol>
+<span class="f">γ<sub>b</sub> = (W2 − W1) / V ;  γ<sub>d</sub> = γ<sub>b</sub> / (1 + w) <small>W1 = silinder kosong, W2 = silinder + tanah basah, V = volume silinder</small></span>
+<p>Plot w (absis) vs γ<sub>d</sub> (ordinat). Puncak = w<sub>opt</sub> dan γ<sub>dmax</sub>. Kurva <b>ZAV</b> (S = 100%) selalu di atas kurva pemadatan dan tidak pernah tercapai.</p>
+<div class="grid"><div class="card"><b>(1) Sisi kering</b><p>Film air membesar menyelubungi butir, jadi "pelumas" → butir mudah bergerak membentuk susunan lebih padat → γd naik.</p></div><div class="card"><b>(2) Optimum</b><p>Kerapatan maksimum untuk energi dan metode pemadatan tertentu; tidak bisa naik lagi.</p></div><div class="card"><b>(3) Sisi basah</b><p>Air mulai menggantikan butir dalam cetakan; karena γw &lt;&lt; γs, γd turun.</p></div></div>
+<p class="note">Energi lebih besar (modifikasi) → kurva bergeser ke <b>kiri-atas</b>: w<sub>opt</sub> turun, γ<sub>dmax</sub> naik. Coba di <a href="#grafik">Grafik → Proktor</a>.</p>
+<h4>Sandcone (kepadatan lapangan)</h4>
+<p><b>Tujuan:</b> menentukan kepadatan tanah di lapangan (tanah asli atau saat konstruksi). <b>Prinsip:</b> gali lubang → timbang tanah galian → ukur volume lubang dengan pasir yang berat volumenya diketahui → kepadatan = berat / volume.</p>
+<div class="grid two">
+<div class="card"><b>1. Di lapangan</b><ol><li>Cek tabung, katup, pelat.</li><li>Isi pasir ke botol (M1).</li><li>Pilih lokasi rata, letakkan pelat dasar, tandai lubang.</li><li>Gali hati-hati mengikuti pelat.</li><li>Kumpulkan galian di wadah (W1), timbang wadah + tanah (W2), berat tanah basah W3.</li><li>Alasi lubang dengan plastik tipis.</li><li>Letakkan botol terbalik di pelat, buka kran sampai pasir berhenti, tutup.</li><li>Timbang botol + sisa pasir (M2).</li><li>Uji kadar air tanah galian (w).</li></ol></div>
+<div class="card"><b>2. Lab: pasir di corong</b><ol><li>Botol + pasir (M1-1).</li><li>Letakkan di pelat datar, buka kran sampai berhenti.</li><li>Timbang botol + sisa (M2-1).</li></ol><span class="f">M7 = M1-1 − M2-1</span><b>3. Lab: kalibrasi kepadatan pasir</b><ol><li>Botol tegak, corong ke atas, isi pasir penuh (corong terisi setengah).</li><li>Tutup kran, bersihkan kelebihan.</li><li>Timbang penuh (M3), kosong (M4), pasir M5 = M3 − M4.</li><li>Isi air penuh, timbang (M6).</li></ol><span class="f">V2 = (M6 − M4)/γw ;  γ1 = (M3 − M4)/V2</span></div>
+</div>
+<span class="f">V1 = (M1 − M2 − M7) / γ1 ;  γ<sub>b</sub> = W3 / V1 ;  γ<sub>d</sub> = γ<sub>b</sub> / (1 + w)</span>
+<span class="f">RC = γ<sub>d lapangan</sub> / γ<sub>dmax Proktor</sub> × 100% (†) <small>syarat umum ≥ 90–95%</small></span>
+<div class="scroll"><table class="tb"><thead><tr><th>Simbol</th><th>Arti</th><th>Simbol</th><th>Arti</th></tr></thead><tbody>
+<tr><td>M1 / M2</td><td>sandcone + pasir / + pasir sisa</td><td>M3 / M4 / M5</td><td>botol + pasir penuh / kosong / berat pasir penuh</td></tr>
+<tr><td>W1 / W2 / W3</td><td>wadah / wadah + tanah / berat tanah galian</td><td>M6 / V2 / γ1</td><td>botol + air / volume botol / kepadatan pasir</td></tr>
+<tr><td>W4 / W5 / W6</td><td>cawan / + tanah basah / + tanah kering</td><td>M1-1 / M2-1 / M7</td><td>kalibrasi corong / sisa / pasir di corong</td></tr>
+<tr><td>V1</td><td>volume galian</td><td>γb / γd</td><td>kepadatan basah / kering</td></tr></tbody></table></div>
+</article>
+
+<article class="chap" id="c8" style="--c:#1f8fe0"><h3><small>Bab 8</small>Permeabilitas: seberapa mudah air lewat</h3>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Tuang air ke ember berisi kerikil → langsung tembus. Tuang ke ember berisi lempung → lama sekali. <b>k</b> (koefisien permeabilitas) adalah "kecepatan lolos air" itu, satuannya jarak/waktu (cm/s). Pori besar → k besar.</p></div>
+<span class="f">Hukum Darcy: v = k · i ;  q = k · i · A ;  i = Δh / L (†)</span>
+<div class="grid two">
+<div class="card"><h4 class="mt0">Constant head (tinggi energi tetap)</h4><p>Cocok untuk <b>tanah granular (pasir)</b>. Beda tinggi air h dijaga konstan. Setelah aliran konstan, air keluar ditampung (Q) dalam waktu t.</p><span class="f">Q = k·(h/L)·A·t → k = Q·L / (h·A·t)</span></div>
+<div class="card"><h4 class="mt0">Falling head (tinggi energi turun)</h4><p>Cocok untuk <b>tanah butir halus</b>. Air di pipa kecil (luas a) turun dari h1 ke h2 dalam waktu t.</p><span class="f">k = 2,303 · (a·L)/(A·t) · log(h1/h2)</span></div>
+</div>
+<p>A = luas sampel, L = panjang sampel, a = luas pipa pengukur, h = beda tinggi air. Acuan: JIS A1218 (Method for permeability of saturated soil).</p>
+<h4>Praktikum (pertemuan 9)</h4>
+<div class="scroll"><table class="tb"><thead><tr><th>Kelompok</th><th>Pasir</th><th>Lempung</th><th>Metode</th></tr></thead><tbody>
+<tr><td>1</td><td>100%</td><td>0%</td><td>Constant head</td></tr><tr><td>2</td><td>80%</td><td>20%</td><td>Constant head</td></tr><tr><td>3</td><td>20%</td><td>80%</td><td>Falling head</td></tr><tr><td>4</td><td>0%</td><td>100%</td><td>Falling head</td></tr></tbody></table></div>
+<ol><li>Siapkan sampel, timbang sampel + ring. Kepadatan dan kadar air dari Proktor (min. 90%).</li><li>Ukur dimensi sampel, pasang kasa/batu pori, hitung luas pipa.</li><li>Jenuhkan sampel (rendam sampai debit/waktu konstan).</li><li>Isi pipa sampai h1, catat waktu turun ke h2. Ulangi sampai konstan, ukur suhu air.</li><li>Hitung kepadatan dan k.</li><li>Kalibrasi k ke suhu standar <b>15 °C (k₁₅)</b>.</li><li>Oven sampel, hitung kadar air dan kepadatan kering.</li></ol>
+<p>Minimal <b>5 nilai konstan</b>, k = rata-rata setelah konstan. Sajikan k vs waktu pencatatan dan k vs komposisi (4 kelompok). Sampel uji 2 per kelompok. Laporan minggu 10. <b>Hasil yang diharapkan: makin banyak lempung, k makin kecil.</b></p>
+<div class="scroll"><table class="tb"><thead><tr><th>Tanah</th><th>k tipikal (cm/s) (†)</th></tr></thead><tbody><tr><td>Kerikil</td><td>&gt; 10⁻¹</td></tr><tr><td>Pasir</td><td>10⁻³ – 10⁻¹</td></tr><tr><td>Lanau</td><td>10⁻⁵ – 10⁻³</td></tr><tr><td>Lempung</td><td>&lt; 10⁻⁷</td></tr></tbody></table></div>
+<h4>Rumus empiris (Das, Bab 1)</h4>
+<span class="f">(1.32) pasir: k ∝ e³/(1+e) → k₂/k₁ = [e₂³/(1+e₂)] / [e₁³/(1+e₁)]</span>
+<span class="f">(1.33) Chapuis: k = 2,4622 [D10² · e³/(1+e)]^0,7825 (cm/s, D10 mm)</span>
+<span class="f">(1.35) Amer &amp; Awad: k = 3,5×10⁻⁴ · e³/(1+e) · Cu^0,6 · D10^2,32 · (ρw/η)</span>
+<span class="f">(1.36) lempung NC: k = C₃ · eⁿ/(1+e)</span>
+</article>
+
+<article class="chap" id="c9" style="--c:#0b6fbf"><h3><small>Bab 9</small>Tegangan efektif dan muka air tanah <mark>FOKUS UAS</mark></h3>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Bayangkan kamu berdiri di dasar kolam berisi pasir dan air. Semua berat di atasmu = <b>tegangan total σ</b>. Air di sela pasir mendorong ke segala arah seperti air di balon = <b>tekanan air pori u</b>. Yang benar-benar dipikul butir (saling tekan dan gesek) hanya sisanya: <b>σ' = σ − u</b>. σ' inilah yang menentukan <b>kekuatan</b> dan <b>penurunan</b> tanah. Kalau u naik (habis hujan), σ' turun → tanah lemah.</p></div>
+<span class="f">σ = Σ (γ · h) ;  u = γw · hw ;  <mark>σ' = σ − u</mark></span>
+<ul><li>Di atas MAT: pakai γ (lembap/kering), u = 0.</li><li>Di bawah MAT: pakai γsat, u = γw × jarak dari MAT ke titik.</li><li>Cara cepat di bawah MAT: σ' bertambah γ'·h dengan γ' = γsat − γw. Contoh slide kuliah: σ' = γ₁h₁ + γ'h₂ + …</li><li>Zona kapiler (di atas MAT tapi jenuh): pakai γsat, u <b>negatif</b> = −γw × tinggi di atas MAT → σ' &gt; σ.</li><li>Artesis (air bertekanan dari bawah): u dihitung dari tinggi piezometer, bukan dari MAT.</li></ul>
+<figure class="pic"><img src="img/g1.webp" alt="Diagram tegangan" loading="lazy"><figcaption>Soal UAS 1A: diagram σ, u, σ'. Garis σ' "patah" di MAT karena di bawahnya kemiringan = γ'.</figcaption></figure>
+<div class="grid">
+<div class="card"><b>MAT naik (banjir/hujan)</b><p>σ total naik sedikit, tapi u naik banyak → σ' <b>turun</b> → kuat geser turun → lereng longsor.</p></div>
+<div class="card"><b>MAT turun (kemarau/pompa)</b><p>σ' <b>naik</b> → seperti beban baru di lempung → konsolidasi → permukaan tanah turun (land subsidence, contoh Jakarta, Semarang).</p></div>
+<div class="card"><b>Artesis di bawah galian</b><p>Dasar galian terangkat (heave) saat berat tanah tersisa = tekanan air ke atas. FS = σ/u. Solusi: relief well.</p></div>
+</div>
+<div class="box tips"><b class="bl">5 langkah anti salah</b><ol><li>Gambar profil, tandai MAT (▽) dan titik A.</li><li>Hitung σ lapis per lapis dari atas.</li><li>Hitung u dari MAT (kecuali kapiler/artesis).</li><li>σ' = σ − u; cek dengan cara γ'.</li><li>Satuan: kN/m³ × m = kPa.</li></ol></div>
+<p class="note">Geser MAT sendiri di <a href="#grafik">Grafik → Profil tegangan</a>. Soal: UAS 1A–1E.</p>
+</article>
+
+<article class="chap" id="c10" style="--c:#00897b"><h3><small>Bab 10</small>Rembesan, piping, dan drainase lereng <mark>FOKUS UAS</mark></h3>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Air hujan yang meresap membuat lereng berat dan menaikkan u, jadi σ' dan kekuatan turun. <b>Piping</b> = air yang keluar dari tanah cukup kencang untuk <b>membawa butir</b>; lama-lama terbentuk lorong (pipa) ke arah hulu dan tanah di atasnya ambruk. Tujuan kita dua: <b>buang airnya</b> (u turun) tapi <b>tahan butirnya</b>. Kuncinya drainase + filter, seperti <b>saringan teh</b>: air lewat, ampas tertahan.</p></div>
+<h4>Kenapa hujan bikin longsor?</h4>
+<ul><li>Tekanan air pori naik → σ' turun → kuat geser τ = c' + σ' tan φ' turun (efek terbesar).</li><li>Hilangnya suction (hisapan kapiler) pada tanah tak jenuh.</li><li>Berat bertambah (γ jadi γsat) → gaya pendorong naik.</li><li>Gaya rembesan j = i·γw searah aliran menyeret tanah keluar lereng.</li><li>Erosi permukaan dan piping di kaki lereng menghilangkan dukungan.</li></ul>
+<h4>Rumus kunci piping</h4>
+<span class="f">i = Δh / L ;  i<sub>cr</sub> = γ' / γw = (Gs − 1)/(1 + e) ≈ 1 ;  FS = i<sub>cr</sub> / i<sub>exit</sub> <small>FS ≥ 3–4 untuk bendung; ≥ 1,5–2 kasus umum. Saat i = icr → σ' = 0 → quick sand/boiling.</small></span>
+<h4>Cara mengalirkan air hujan lewat tanah tanpa longsor</h4>
+<div class="scroll"><table class="tb stack"><thead><tr><th>Kelompok</th><th>Cara / bangunan</th><th>Cara kerja</th></tr></thead><tbody>
+<tr><td>A. Kurangi air masuk</td><td>Saluran puncak lereng (crest/intercept drain); saluran berm dan saluran tegak (cascade); penutup: rumput vetiver, shotcrete, geomembran, tutup retakan</td><td>Cegat limpasan sebelum meresap; buang air permukaan cepat; kurangi infiltrasi dan erosi</td></tr>
+<tr><td>B. Keluarkan air dari dalam</td><td>Pipa drainase horizontal (suling-suling) berlubang dibungkus geotekstil; subdrain/french drain/trench drain; weep hole; toe drain dan drainage blanket; relief well</td><td>Garis freatik turun → u turun → σ' naik; tekanan di belakang dinding tidak menumpuk; tekanan artesis turun</td></tr>
+<tr><td>C. Tahan butir (anti-piping)</td><td>Filter bergradasi (pasir → kerikil) memenuhi kriteria Terzaghi; geotekstil non-woven; berm pemberat dengan filter</td><td>Pori filter cukup kecil menahan butir, cukup besar melewatkan air; berat tambahan menaikkan FS</td></tr>
+<tr><td>D. Perpanjang jalur rembesan</td><td>Cut-off wall, sheet pile, lantai hulu kedap (blanket)</td><td>L naik → i = Δh/L turun → FS piping naik</td></tr></tbody></table></div>
+<figure class="pic"><img src="img/g12.webp" alt="Lereng tanpa dan dengan drainase" loading="lazy"><figcaption>Lereng tanpa drainase (garis freatik tinggi) vs dengan drainase horizontal, saluran puncak, dan drain kaki.</figcaption></figure>
+<h4>Kriteria filter (Terzaghi)</h4>
+<span class="f">Menahan butir: D15<sub>filter</sub> / D85<sub>tanah</sub> ≤ 4–5 ;  Lolos air: D15<sub>filter</sub> / D15<sub>tanah</sub> ≥ 4–5</span>
+<span class="f">US Navy: D50<sub>f</sub>/D50<sub>s</sub> ≤ 25 ;  lubang pipa &lt; D85<sub>filter</sub></span>
+<p><b>Kenapa pipa saja tidak cukup?</b> Tanpa filter, gradien di sekitar lubang pipa sangat besar → butir halus ikut terbawa → rongga, pipa tersumbat, bisa memicu piping. Jadi pipa wajib dibungkus geotekstil dan/atau dikelilingi kerikil filter.</p>
+<h4>Lereng tak hingga (infinite slope)</h4>
+<span class="f">FS = [c' + (γ(1−m)H + γ'mH) cos²β tan φ'] / [(γ(1−m)H + γsat mH) sin β cos β] <small>m = tinggi muka air di atas bidang gelincir / H. Kering m = 0, jenuh penuh m = 1.</small></span>
+<p class="note">Lihat efek m di <a href="#grafik">Grafik → Lereng &amp; piping</a>. Jawaban esai siap tulis ada di <a href="#soal-lama">Soal → A3</a>.</p>
+</article>
+
+<article class="chap" id="c11" style="--c:#6d4c41"><h3><small>Bab 11</small>Konsolidasi 1: konsep dan uji lab</h3>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Lempung jenuh itu seperti <b>spons basah</b>. Kalau diinjak, spons tidak langsung kempis, air harus keluar pelan-pelan dulu. Proses "air keluar pelan-pelan lalu tanah memampat" = <b>konsolidasi</b>. Pasir airnya cepat keluar, lempung lama sekali (k kecil) → bisa bertahun-tahun.</p></div>
+<h4>Analogi pegas–piston (slide)</h4>
+<div class="grid"><div class="card"><b>(a) Awal</b><p>Pegas = tegangan efektif butir; air = tekanan air pori; kenaikan tekanan = tegangan normal; gerak piston = perubahan volume.</p></div><div class="card"><b>(b) Dibebani, katup tertutup</b><p>Air menahan seluruh beban (u naik), pegas belum bekerja.</p></div><div class="card"><b>(c) Katup dibuka</b><p>Air terdrain, beban pindah ke pegas, piston mulai turun.</p></div><div class="card"><b>(d) Selesai</b><p>Piston berhenti, u kembali 0, seluruh beban dipikul pegas (σ').</p></div></div>
+<h4>Uji konsolidasi (SNI 2812:2008, JIS A1217, ASTM D2435)</h4>
+<p><b>Alat:</b> konsolidometer (cincin cetak, batu pori atas-bawah, dial pengukur tebal), perlengkapan beban, pemotong dan bubut sampel, stopwatch, alat kadar air. <b>Sampel:</b> tanah berbutir halus/lempung (tak terganggu).</p>
+<p><b>Prinsip:</b> sampel mewakili elemen tanah, dibatasi batu pori atas-bawah. Beban P diterapkan, penurunan dibaca di dial per waktu selama 24 jam (terendam). Beban ditambah 2× setiap 24 jam. Plot log waktu vs penurunan untuk tiap beban.</p>
+<div class="grid two"><div class="card"><b>Persiapan benda uji</b><ol><li>Masukkan tanah ke cincin, potong rata atas-bawah.</li><li>Kerjakan cepat dan hati-hati (kadar air tidak menguap, kepadatan tidak berubah).</li><li>Timbang benda uji + cincin.</li><li>Lengkapi: kadar air, Gs, diameter dan tinggi; bisa ditambah LL/PL.</li></ol></div>
+<div class="card"><b>Pengujian</b><ol><li>Beban awal <b>0,25 kg/cm²</b>, jalankan stopwatch.</li><li>Baca dial pada <b>0,09; 0,25; 0,49; 1; 2,25; 4; 6,25; 9; 12,25; 16; 20,25; 25; 36; 49; 64; 81; 100; 121; 144; 225; 400; 1440 menit</b> (angka berakar).</li><li>Isi sel dengan air setelah bacaan 1 menit (sebelum 4 menit); muka air setinggi permukaan atas sampel.</li><li>Boleh berhenti &lt; 24 jam bila kurva log-waktu sudah lurus (sudah sekunder).</li><li>Beban berikut 0,5 → 1 → 2 → 4 → <b>8 kg/cm²</b>, tiap 24 jam.</li><li>Putar sekrup penahan lengan agar tidak ada goncangan.</li><li>Unloading bertahap (urutan terbalik), catat pengembangan.</li><li>Keluarkan, timbang, oven, timbang berat butir.</li></ol></div></div>
+<h4>Analisis</h4>
+<ul><li>Grafik <b>e (linear)</b> vs <b>log p'</b>. <b>Cc = kemiringan bagian lurus</b>.</li><li>Cv dengan metode akar waktu dan log waktu.</li></ul>
+<h4>Tekanan prakonsolidasi p'c (Casagrande) dan kurva lapangan (Schmertmann)</h4>
+<ol><li>Cari titik kelengkungan maksimum <b>A</b>. Tarik garis horizontal dan garis singgung di A, bagi sudutnya (α/2).</li><li>Perpotongan garis bagi dengan perpanjangan bagian lurus = <b>p'c</b> (contoh slide: <b>p'c = 275 kN/m²</b>).</li><li>Garis horizontal lewat <b>e₀ = 0,91</b> memotong vertikal dari p'c di <b>B</b>.</li><li>Perpanjang kurva lab sampai <b>0,42e₀ = 0,38</b> → titik <b>C</b>.</li><li>Garis BC = kurva pemampatan asli di lapangan.</li></ol>
+<figure class="pic"><img src="img/g27.webp" alt="Grafik e-log p" loading="lazy"><figcaption>Grafik e–log p': p'c = 275 kPa, e0 = 0,91, garis lapangan B–C lewat 0,42e0.</figcaption></figure>
+<div class="grid two">
+<div class="card"><h4 class="mt0">Log-waktu (Casagrande &amp; Fadum)</h4><ol><li>Plot penurunan vs log t untuk satu beban.</li><li>Awal kurva ≈ parabola: ambil t₁ (P) dan 4t₁ (Q), selisih vertikal x. R₀ = x di atas P. Kontrol dengan pasangan lain.</li><li>R₁₀₀ = potongan garis lurus primer dan sekunder.</li><li>R₅₀ = (R₀ + R₁₀₀)/2 → baca t₅₀.</li></ol><span class="f">Cv = 0,197 · Ht² / t₅₀</span></div>
+<div class="card"><h4 class="mt0">Akar-waktu (Taylor)</h4><ol><li>Plot penurunan vs √t.</li><li>Perpanjang bagian lurus awal: memotong ordinat di P (U = 0) dan absis di Q.</li><li>Tarik PR dengan <b>OR = 1,15 × OQ</b>.</li><li>Potongan PR dengan kurva = R₉₀ → t₉₀.</li></ol><span class="f">Cv = 0,848 · Ht² / t₉₀</span></div>
+</div>
+<p>Ht = ½ tinggi rata-rata sampel (drainase dua arah). Contoh dari grafik slide: t₅₀ = 13,6 menit, t₉₀ = 52,6 menit.</p>
+</article>
+
+<article class="chap" id="c12" style="--c:#8e3a1f"><h3><small>Bab 12</small>Konsolidasi 2: menghitung penurunan dan waktunya</h3>
+<p class="note">Dari kuliah "Penurunan Tanah/Konsolidasi-2" (Dr. Ir. Erizal, MAgr., IPU).</p>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Dua pertanyaan: <b>berapa jauh</b> tanah akan turun (S) dan <b>berapa lama</b> (t). "Berapa jauh" tergantung seberapa lunak lempungnya (Cc) dan seberapa besar beban tambahan. "Berapa lama" tergantung seberapa cepat air bisa kabur (Cv) dan seberapa jauh air harus berjalan (Hdr).</p></div>
+<h4>Penyebab penurunan</h4>
+<div class="kv"><span>Tanah tidak mampu mendukung beban pondasi</span><span>Pemadatan kurang (poor compaction)</span><span>Perubahan kadar air</span><span>Vegetasi</span><span>Konsolidasi tanah</span></div>
+<p>Beban menyebabkan pemampatan karena deformasi partikel, relokasi partikel, dan keluarnya air/udara dari pori. Tiga tahap (grafik deformasi vs log waktu, kurva S):</p>
+<div class="grid"><div class="card"><b>I. Kompresi awal (elastis)</b><p>Langsung terjadi saat dibebani.</p></div><div class="card"><b>II. Konsolidasi primer</b><p>Akibat disipasi (keluarnya) air pori.</p></div><div class="card"><b>III. Konsolidasi sekunder</b><p>Setelah disipasi selesai; butir menyusun ulang pelan (rangkak).</p></div></div>
+<h4>Asumsi teori Terzaghi</h4>
+<ul><li>Tanah berbutir halus homogen dan jenuh.</li><li>Kompresi = perubahan volume karena disipasi air pori.</li><li>Hukum Darcy berlaku.</li><li>Deformasi hanya satu arah (1D).</li><li>Cv konstan selama konsolidasi.</li></ul>
+<h4>NC, OC, dan UC</h4>
+<span class="f">OCR = p'c / p'₀</span>
+<div class="scroll"><table class="tb stack"><thead><tr><th>Kondisi</th><th>OCR</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>Normally consolidated (NC)</td><td>= 1</td><td>Tegangan terbesar yang pernah terjadi = tegangan sekarang</td></tr>
+<tr><td>Over consolidated (OC)</td><td>&gt; 1</td><td>Pernah menerima tekanan lebih besar: erosi, galian, es mencair; atau perubahan tekanan pori (penguapan oleh pohon, pemompaan air tanah, drainase, pengeringan permukaan)</td></tr>
+<tr><td>Under consolidated</td><td>&lt; 1</td><td>Baru diendapkan, masih berkonsolidasi, belum setimbang</td></tr></tbody></table></div>
+<h4>Penurunan konsolidasi primer</h4>
+<span class="f">ΔV/V₀ = ΔH/H = (e₀ − e₁)/(1 + e₀) → S = H · Δe / (1 + e₀)</span>
+<span class="f">NC: S = Cc · H/(1 + e₀) · log(p'₁ / p'₀) <small>Cc = Δe / Δlog p' ; p'₁ = p'₀ + Δp</small></span>
+<span class="f">OC, p'₁ ≤ p'c: S = Cr · H/(1 + e₀) · log(p'₁ / p'₀)</span>
+<span class="f">OC, p'₁ &gt; p'c: S = Cr·H/(1+e₀)·log(p'c/p'₀) + Cc·H/(1+e₀)·log(p'₁/p'c)</span>
+<p>Cr = indeks pemampatan kembali; Cc = indeks pemampatan; H₀ = tebal lapisan (m); p'c = tekanan prakonsolidasi; e₀ = angka pori awal; Δp = tambahan tegangan akibat pondasi; p'₀ = overburden efektif awal (di <b>tengah</b> lapisan).</p>
+<h4>Kecepatan penurunan</h4>
+<p>Permeabilitas lempung kecil, jadi konsolidasi bisa lebih lama dari umur rencana → perlu tahu derajat konsolidasi di akhir umur rencana. Penting dihitung bila penurunan yang diperkirakan besar.</p>
+<span class="f">Tv = Cv · t / Hdr² <small>Hdr = lintasan drainase terpanjang: drainase 2 arah → H/2; 1 arah → H</small></span>
+<span class="f">U = (e₀ − e)/(e₀ − e₁) ; bila e–p' linear: U = (p' − p'₀)/(p'₁ − p'₀)</span>
+<span class="f">U &lt; 60%: Tv = (π/4) U² ;  U &gt; 60%: Tv = 1,781 − 0,933 log(100 − U%)</span>
+<div class="scroll"><table class="tb"><thead><tr><th>U</th><th class="n">50%</th><th class="n">60%</th><th class="n">70%</th><th class="n">80%</th><th class="n">90%</th><th class="n">95%</th><th class="n">99%</th><th class="n">100%</th></tr></thead><tbody><tr><td>Tv</td><td class="n">0,197</td><td class="n">0,286</td><td class="n">0,403</td><td class="n">0,567</td><td class="n">0,848</td><td class="n">1,129</td><td class="n">1,781</td><td class="n">∞</td></tr></tbody></table></div>
+<h4>Konsolidasi sekunder</h4>
+<span class="f">Cα = Δe / log(t₂/t₁) ;  Cαε = Cα/(1 + ep) ;  Ss = H · Cα/(1 + ep) · log(t₂/t₁) = H · Cαε · log(t₂/t₁)</span>
+<p>ep = angka pori saat primer selesai; t₁ = waktu primer selesai; t₂ = t₁ + Δt.</p>
+<p class="note">Main di <a href="#grafik">Grafik → Konsolidasi</a>. Soal: K1–K5, Das 14.7–14.10.</p>
+</article>
+
+<article class="chap" id="c13" style="--c:#d81b60"><h3><small>Bab 13</small>Kuat geser dan lingkaran Mohr <mark>FOKUS UAS</mark></h3>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Ambil kubus kecil tanah. Ditekan dari atas (σ1, terbesar) dan samping (σ3, terkecil). Kalau kubus diiris miring, di bidang irisan ada tekanan tegak lurus (σ) dan gaya yang ingin menggeser (τ). <b>Lingkaran Mohr</b> adalah "peta" semua pasangan (σ, τ) untuk semua arah irisan. Tanah <b>runtuh</b> saat lingkaran <b>menyentuh</b> garis kekuatan τ = c + σ tan φ. Uji 3 sampel → 3 lingkaran → tarik garis singgung → dapat c (potongan sumbu τ) dan φ (kemiringan).</p></div>
+<span class="f">Mohr–Coulomb: τ<sub>f</sub> = c + σ · tan φ ;  efektif: τ<sub>f</sub> = c' + σ' tan φ'</span>
+<span class="f">Pusat C = (σ1 + σ3)/2 ;  Jari-jari R = (σ1 − σ3)/2</span>
+<span class="f">σθ = C + R cos 2θ ;  τθ = R sin 2θ ;  bidang runtuh θ = 45° + φ/2 (dari bidang σ1)</span>
+<span class="f">σ1 = σ3 tan²(45° + φ/2) + 2c tan(45° + φ/2) = σ3·Nφ + 2c√Nφ</span>
+<span class="f">c = 0: sin φ = (σ1 − σ3)/(σ1 + σ3) ;  umum: sin φ = R / (C + c cot φ)</span>
+<span class="f">Diagram p–q: p = C, q = R → garis Kf: q = a + p tan α ;  sin φ = tan α ;  c = a / cos φ</span>
+<span class="f">Elemen 2D: C = (σx+σy)/2 ;  R = √[((σx−σy)/2)² + τ²] ;  tan 2θp = 2τ/(σx − σy)</span>
+<div class="box tips"><b class="bl">Langkah 3 lingkaran (pasti keluar)</b><ol><li>σ1 = σ3 + Δσf (jangan lupa ditambah!).</li><li>Hitung C dan R tiap sampel.</li><li>Gambar dengan <b>skala σ dan τ sama</b> (kalau tidak, lingkaran jadi elips dan φ salah).</li><li>Cara grafis: garis singgung ketiganya. Cara teliti: p–q (sin φ = tan α, c = a/cos φ). Cara aljabar: 2 sampel di rumus Nφ, cek sampel ke-3.</li><li>Ada u? Geser lingkaran ke kiri sejauh u (ukuran sama).</li></ol></div>
+<figure class="pic"><img src="img/g7.webp" alt="Tiga lingkaran Mohr" loading="lazy"><figcaption>Soal UAS 2B: tiga lingkaran Mohr uji CD, c ≈ 10,1 kPa, φ = 30°.</figcaption></figure>
+<h4>Metode kutub (pole)</h4>
+<p>Plot titik bidang horizontal (σv, −τ) dan bidang vertikal (σh, +τ). Dari titik bidang horizontal tarik garis horizontal; perpotongannya dengan lingkaran = kutub P. Dari P tarik garis sejajar bidang yang ditanya; perpotongan dengan lingkaran = tegangan di bidang itu.</p>
+<p class="note">Ubah 3 lingkaran sendiri di <a href="#grafik">Grafik → Lingkaran Mohr</a>.</p>
+</article>
+
+<article class="chap" id="c14" style="--c:#ad1457"><h3><small>Bab 14</small>Uji kuat geser di lab: geser langsung, UCS, triaksial</h3>
+<h4>Geser langsung (ASTM D3080)</h4>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Tanah dimasukkan ke kotak yang terbelah dua (atas dan bawah). Ditekan dari atas (N), lalu kotak bawah digeser (T). Kita catat berapa gaya geser maksimum sebelum tanah "terpotong".</p></div>
+<ul><li>Lebih cocok untuk <b>tanah pasiran</b>.</li><li>Geser sampai runtuh, regangan maks 20% (ASTM 10%).</li><li>Minimal <b>3 kali</b> dengan N berbeda untuk sampel yang sama.</li><li>Step 1: beri gaya normal, tunggu konsolidasi. Step 2: kotak bawah bergeser dengan kecepatan konstan.</li><li>Alat: batu porus, pelat beban, bola baja, proving ring gaya geser.</li></ul>
+<span class="f">σ = N/A ;  τ = T/A</span>
+<p>Data awal: luas A, gaya N1, N2, N3. Data ukur: perpindahan ΔL, gaya geser T. Grafik: τ vs perpindahan → τmax tiap N; lalu τmax vs σ → garis lurus: <b>potongan = c, kemiringan = φ</b>.</p>
+<h4>UCS / kuat tekan bebas (JIS A1216)</h4>
+<ul><li>Untuk <b>lempung (kohesif)</b>. σ3 = 0 (tanpa tekanan samping). Beban aksial σ1 sampai runtuh.</li><li>Prinsip sama dengan triaksial <b>UU</b>.</li></ul>
+<span class="f">ε = ΔL/L ;  A = A₀ / (1 − ε) ;  qu = Pmax / A ;  <mark>cu = τf = qu/2</mark></span>
+<div class="scroll"><table class="tb"><thead><tr><th>Konsistensi lempung</th><th>qu (kN/m²) (Hardiyatmo, 2012)</th></tr></thead><tbody>
+<tr><td>Sangat lunak</td><td>&lt; 25 (slide tertulis 0–50)</td></tr><tr><td>Lunak</td><td>25–50</td></tr><tr><td>Sedang</td><td>50–100</td></tr><tr><td>Kaku</td><td>100–200</td></tr><tr><td>Sangat kaku</td><td>200–400</td></tr><tr><td>Keras</td><td>&gt; 400</td></tr></tbody></table></div>
+<h4>Triaksial (ASTM D2850 untuk UU)</h4>
+<p><b>Alat:</b> beban vertikal, ventilasi udara, pengukur tekanan air pori, pengukur tegangan sel, air sebagai tekanan sel, membran karet, batu pori, tabung, sampel.</p>
+<span class="f">σ1 = tegangan utama mayor ;  σ2 = σ3 = tegangan kekang (sel) ;  Δσd = σ1 − σ3 (deviator)</span>
+<span class="f">A = A₀ (1 − ΔV/V₀) / (1 − ΔL/L₀)</span>
+<div class="scroll"><table class="tb stack"><thead><tr><th>Jenis</th><th>Tahap 1 (sel)</th><th>Tahap 2 (geser)</th><th>Hasil</th></tr></thead><tbody>
+<tr><td>CD (consolidated drained)</td><td>dikonsolidasikan</td><td>air boleh keluar, pelan</td><td>c', φ' (efektif), u = 0</td></tr>
+<tr><td>CU (consolidated undrained)</td><td>dikonsolidasikan</td><td>air ditahan, ukur Δud</td><td>c, φ total dan c', φ' efektif</td></tr>
+<tr><td>UU (unconsolidated undrained)</td><td>tidak</td><td>air ditahan</td><td>cu, φu ≈ 0 (lempung jenuh)</td></tr></tbody></table></div>
+<span class="f">σ'1 = σ3 + Δσdf − Δudf = σ1 − Δudf ;  σ'3 = σ3 − Δudf</span>
+<h4>Kegiatan praktikum minggu 10–12</h4>
+<div class="scroll"><table class="tb"><thead><tr><th>Minggu</th><th>Kel. 1</th><th>Kel. 2</th><th>Kel. 3</th><th>Kel. 4</th></tr></thead><tbody><tr><td>10</td><td>Geser langsung</td><td>Geser langsung</td><td>UCS</td><td>UCS</td></tr><tr><td>11</td><td>UCS</td><td>UCS</td><td>Geser langsung</td><td>Geser langsung</td></tr><tr><td>12</td><td colspan="4">Triaksial (demo alat di Lab Terpadu)</td></tr></tbody></table></div>
+<p>Geser langsung: tanah asli (core box), 3 sampel per kelompok (jika kurang → remoulded). UCS: remoulded pasir + lempung (sesuai komposisi permeabilitas), grafik qu vs komposisi. Laporan minggu 13.</p>
+</article>
+
+<article class="chap" id="c15" style="--c:#455a64"><h3><small>Bab 15</small>Uji di lapangan: Needle Penetrometer dan Sondir</h3>
+<h4>Needle Penetrometer (NPT)</h4>
+<p>Mengevaluasi kekuatan tanah asli di lapangan dan menghasilkan <b>UCS tidak langsung</b>. <b>5 kali</b> pengulangan per lokasi. Acuan: Japan Civil Engineering Society, "Guideline for Examination and Testing of Soft Rock" (1980).</p>
+<ul><li>Minggu 13 (lab): tiap kelompok 2 sampel UCS, tiap sampel di-NPT 5 kali pada sisi berbeda (horizontal dan vertikal). Lapangan: gali lubang (seperti sandcone), NPT di 5 titik.</li><li>Luaran: tabel dan grafik hubungan NPT–UCS (lab) dan prediksi UCS dari NPT lapangan.</li></ul>
+<h4>Sondir / CPT (ASTM D3441)</h4>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Seperti menusuk kue dengan tusuk sate dan merasakan seberapa keras perlawanannya. Konus ditekan ke tanah; kita baca perlawanan di <b>ujung</b> (qc) dan <b>gesekan di selimut</b> (fs). Tanah keras → qc besar.</p></div>
+<ol><li>Tegakkan batang dalam dan pipa dorong di bawah penekan hidraulik.</li><li>Kunci pengatur pada posisi tekan pipa dorong saja.</li><li>Putar tuas searah jarum jam sampai kedalaman 20 cm (interval uji).</li><li>Tiap <b>20 cm</b>, tekan batang dalam saja (kedudukan 1).</li><li>Kecepatan penetrasi <b>10–20 mm/s ± 5</b>; pipa dorong tidak boleh ikut turun. Manometer di 0.</li><li>Baca perlawanan konus pada 4 cm pertama → <b>Cw</b> (kedudukan 2).</li><li>Baca konus + geser pada 4 cm kedua → <b>Tw</b> (kedudukan 3).</li></ol>
+<span class="f">Ac = ¼πDc² ;  Api = ¼πDpi² ;  As = π·Ds·Ls</span>
+<span class="f">qc · Ac = Cw · Api → <mark>qc = Cw·Api/Ac</mark></span>
+<span class="f">(qc·Ac) + (fs·As) = Tw·Api → Kw = Tw − Cw ;  <mark>fs = Kw·Api/As</mark></span>
+<span class="f">FR = fs/qc × 100% ;  Tf = Σ fs × interval</span>
+<p>Grafik qc, fs, dan geseran total vs kedalaman. Dc = Ds (diameter konus = selimut). (†) FR kecil (&lt; 1–2%) cenderung pasir, FR besar (&gt; 4%) cenderung lempung.</p>
+<p>Minggu 14: semua kelompok bersama melakukan sondir, tiap kelompok minimal 1 m data, plus NPT di permukaan untuk hubungan sondir–NPT. Laporan minggu 15 (saat UPRAK).</p>
+</article>
+
+<article class="chap" id="c16" style="--c:#2e7d32"><h3><small>Bab 16</small>Perbaikan tanah (Das Bab 14)</h3>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Kalau tanahnya jelek, ada dua pilihan: ganti tanahnya, atau <b>perbaiki</b>. Perbaikan = memadatkan (tumbuk, getar), memeras airnya lebih cepat (beban sementara + saluran drainase vertikal), atau mencampur bahan.</p></div>
+<h4>Pemadatan lapangan</h4>
+<span class="f">RC = γd lapangan / γd maks ;  Dr = [(γd − γd min)/(γd maks − γd min)] · (γd maks/γd)</span>
+<span class="f">(14.6) w<sub>opt</sub>(%) = [1,95 − 0,38 log(CE)] · PL ;  (14.7) γd maks = 22,68 e^(−0,0183 w<sub>opt</sub>) <small>CE standar 600, modifikasi 2700 kN·m/m³ (Gurtug &amp; Sridharan 2004)</small></span>
+<p><b>Volume galian vs timbunan:</b> berat butir tetap, volume berubah. V galian = (γd timbunan × V timbunan)/γd galian, atau V<sub>s</sub> = V/(1+e) sama di semua tempat.</p>
+<h4>Vibroflotasi: suitability number</h4>
+<span class="f">SN = 1,7 √(3/D50² + 1/D20² + 1/D10²) <small>0–10 sangat baik, 10–20 baik, 20–30 cukup, 30–50 buruk, &gt; 50 tidak cocok (Brown 1977)</small></span>
+<h4>Pra-pembebanan (precompression)</h4>
+<p>Beban permanen Δσ'p + surcharge sementara Δσ'f supaya penurunan selesai lebih cepat; surcharge dibongkar saat penurunan = penurunan akhir akibat beban permanen saja.</p>
+<span class="f">U = log(1 + Δσ'p/σ'₀) / log[1 + (Δσ'p/σ'₀)(1 + Δσ'f/Δσ'p)] <small>Das memakai U di bidang tengah lapisan (konservatif)</small></span>
+<h4>Drainase vertikal (sand drain / PVD)</h4>
+<span class="f">n = de/(2rw) ;  S = rs/rw ;  Tr = Cvr·t/de² ;  Ur = 1 − exp(−8Tr/m)</span>
+<span class="f">m (dengan smear) = n²/(n²−S²)·ln(n/S) − 3/4 + S²/(4n²) + (kh/ks)·[(n²−S²)/n²]·ln S</span>
+<span class="f">m (tanpa smear) = n²/(n²−1)·ln n − (3n²−1)/(4n²) ;  gabungan: Uv,r = 1 − (1 − Ur)(1 − Uv)</span>
+<figure class="pic"><img src="img/g25.webp" alt="Sand drain" loading="lazy"><figcaption>Denah dan potongan sand drain: air bergerak horizontal ke drain (jarak pendek) sehingga konsolidasi jauh lebih cepat.</figcaption></figure>
+</article>
+
+<article class="chap" id="c17" style="--c:#546e7a"><h3><small>Bab 17</small>Aturan praktikum dan laporan</h3>
+<div class="grid two">
+<div class="card"><b>Tim dosen</b><p>Dr. Eng. Ir. Heriansyah Putra, S.Pd., M.Eng., IPM (HSP) · Apriadi, S.T., M.S. (AAP) · Shofi Latifah Nuha Anfaresi, S.T., MEng. (SLN). Sesi UTS: P1 HSP, P2 AAP, P3 AAP, P4 SLN. Sesi UAS: P1–P3 SLN, P4 HSP.</p></div>
+<div class="card"><b>Laporan pendahuluan (individu)</b><ol><li>Cover (sesuai format)</li><li>Pendahuluan (35): konsep dasar dan aplikasi di lapangan (20), nilai karakteristik parameter (10), tujuan dan manfaat (5)</li><li>Metode (20): standar acuan, alat dan bahan, prosedur, parameter, form pengujian (wajib diprint)</li></ol></div>
+<div class="card"><b>Laporan praktikum (kelompok)</b><ol start="4"><li>Hasil dan pembahasan (35): tabel dan grafik (10), penjelasan (10), pembahasan (15)</li><li>Kesimpulan dan saran (10)</li><li>Daftar pustaka: sesuai aturan, minimal 5 (SNI, buku, jurnal)</li></ol></div>
+<div class="card"><b>Reminder</b><ul><li>Siapkan form isian (di Class; kalau belum ada, cek SNI atau buat sendiri).</li><li>Data akhir praktikum wajib disetujui asisten.</li><li>Asistensi minimal 1 kali per minggu.</li></ul></div>
+</div>
+<h4>Sumber bacaan</h4>
+<ul class="note"><li>ASTM D2487 (USCS), D2850 (UU triaxial), D3080 (direct shear), D3441 (CPT), D6913 (sieve), D7928 (hydrometer).</li><li>JGS Standards (2015) Vol. 1 dan Laboratory Testing Standards of Geomaterials.</li><li>JIS A1202 (density), A1203 (water content), A1205 (LL/PL), A1210 (compaction), A1211 (CBR), A1216 (unconfined), A1217 (consolidation), A1218 (permeability).</li><li>Lab. Mekanika Tanah FT UGM (1989), Buku Panduan Praktikum Mekanika Tanah.</li><li>Putra, H. (2019), Mekanika Tanah: Parameter dan Prosedur Pengujian, Gre Publishing.</li><li>Das, B.M., Principles of Foundation Engineering (Bab 1 dan 14). Hardiyatmo (2012).</li></ul>
+</article>
+
+</div></div></div>
+</section>
+<section class="view" id="v-cheatsheet">
+<div class="vhead clay"><div class="wrap"><h2>Cheatsheet super lengkap</h2><p>Semua rumus kuliah, praktikum, dan Das Bab 1 &amp; 14 dalam satu halaman. Konvensi: γw = 9,81 kN/m³, kPa = kN/m², koma = desimal.</p></div></div>
+<div class="band"><div class="wrap">
+<div class="grid two" id="cheat">
+<div class="card" style="--c:#c8552b"><h3>1. Fase tanah</h3>
+<span class="f">S·e = w·Gs ;  n = e/(1+e) ;  e = n/(1−n)</span>
+<span class="f">γd = Gs·γw/(1+e) = γ/(1+w)</span>
+<span class="f">γ = (Gs + S·e)γw/(1+e) ;  γsat = (Gs+e)γw/(1+e)</span>
+<span class="f">γ' = γsat − γw ;  γzav = Gs·γw/(1+w·Gs)</span>
+<span class="f">Dr = (emaks − e)/(emaks − emin)</span>
+<span class="f">w = (M2 − M3)/(M3 − M1)</span></div>
+
+<div class="card" style="--c:#7b4bd1"><h3>2. Gs, gradasi, Atterberg</h3>
+<span class="f">Gs = (Mb − Ma)/[(Mb − Ma) − (Mc − Md)] ;  Gs20 = Gs·K</span>
+<span class="f">Cu = D60/D10 ;  Cc = D30²/(D10·D60)</span>
+<span class="f">W: kerikil Cu ≥ 4, pasir Cu ≥ 6, 1 ≤ Cc ≤ 3</span>
+<span class="f">LL = w di 25 ketukan ;  PL = w saat retak Ø 3 mm</span>
+<span class="f">PI = LL − PL ;  garis A: PI = 0,73(LL − 20)</span>
+<span class="f">LI = (w − PL)/PI ;  garis U: PI = 0,9(LL − 8)</span></div>
+
+<div class="card" style="--c:#5a3a2a"><h3>3. Klasifikasi</h3>
+<span class="f">USCS: F200 &lt; 50% kasar (G/S), ≥ 50% halus (M/C, L/H)</span>
+<span class="f">LL &lt; 50 → L ;  LL ≥ 50 → H ;  atas garis A → C</span>
+<span class="f">AASHTO: F200 ≤ 35% granular ; &gt; 35% A-4…A-7</span>
+<span class="f">GI = (F−35)[0,2+0,005(LL−40)] + 0,01(F−15)(PI−10)</span>
+<span class="f">A-7-5: PI ≤ LL − 30 ;  A-7-6: PI &gt; LL − 30</span></div>
+
+<div class="card" style="--c:#e0a000"><h3>4. Pemadatan</h3>
+<span class="f">γb = (W2 − W1)/V ;  γd = γb/(1+w)</span>
+<span class="f">Standar 2,5 kg · 30,5 cm · 3 lapis · 25/56</span>
+<span class="f">Modifikasi 4,54 kg · 45,7 cm · 5 lapis</span>
+<span class="f">Sandcone: V1 = (M1 − M2 − M7)/γ1</span>
+<span class="f">M7 = M1-1 − M2-1 ;  V2 = (M6 − M4)/γw ;  γ1 = (M3 − M4)/V2</span>
+<span class="f">RC = γd lap/γd maks ≥ 90–95%</span>
+<span class="f">Dr = [(γd − γmin)/(γmax − γmin)]·(γmax/γd)</span>
+<span class="f">wopt = [1,95 − 0,38 log CE]·PL ;  γdmax = 22,68 e^(−0,0183 wopt)</span></div>
+
+<div class="card" style="--c:#1f8fe0"><h3>5. Permeabilitas</h3>
+<span class="f">v = k·i ;  q = k·i·A ;  i = Δh/L</span>
+<span class="f">Constant head (pasir): k = Q·L/(h·A·t)</span>
+<span class="f">Falling head (halus): k = 2,303·a·L/(A·t)·log(h1/h2)</span>
+<span class="f">Koreksi ke k15 (15 °C)</span>
+<span class="f">Pasir: k ∝ e³/(1+e) ;  Lempung NC: k ∝ eⁿ/(1+e)</span>
+<span class="f">Chapuis: k = 2,4622[D10²e³/(1+e)]^0,7825</span></div>
+
+<div class="card" style="--c:#0b6fbf"><h3>6. Tegangan efektif</h3>
+<span class="f">σ = Σγh ;  u = γw·hw ;  σ' = σ − u</span>
+<span class="f">Di bawah MAT: Δσ' = γ'·h</span>
+<span class="f">Kapiler: u = −γw·hc (negatif)</span>
+<span class="f">Heave: FS = γsat·(H − d)/(γw·hp)</span></div>
+
+<div class="card" style="--c:#00897b"><h3>7. Piping &amp; lereng</h3>
+<span class="f">icr = (Gs − 1)/(1 + e) = γ'/γw ≈ 1</span>
+<span class="f">FS piping = icr/iexit (≥ 3–4 bendung)</span>
+<span class="f">j = i·γw (gaya rembesan per volume)</span>
+<span class="f">Filter: D15f/D85s ≤ 4–5 ;  D15f/D15s ≥ 4–5 ;  D50f/D50s ≤ 25</span>
+<span class="f">Lereng kering (c=0): FS = tan φ/tan β</span>
+<span class="f">Lereng jenuh + rembesan: FS = c'/(γsat H sinβ cosβ) + (γ'/γsat)(tanφ'/tanβ)</span></div>
+
+<div class="card" style="--c:#6d4c41"><h3>8. Konsolidasi</h3>
+<span class="f">OCR = p'c/p'0 ;  S = H·Δe/(1+e0)</span>
+<span class="f">NC: S = Cc·H/(1+e0)·log(p'1/p'0)</span>
+<span class="f">OC (p'1 ≤ p'c): S = Cr·H/(1+e0)·log(p'1/p'0)</span>
+<span class="f">OC (p'1 &gt; p'c): Cr·H/(1+e0)·log(p'c/p'0) + Cc·H/(1+e0)·log(p'1/p'c)</span>
+<span class="f">Tv = Cv·t/Hdr² ;  U&lt;60%: Tv = (π/4)U²</span>
+<span class="f">U&gt;60%: Tv = 1,781 − 0,933 log(100 − U%)</span>
+<span class="f">Cv = 0,197Ht²/t50 = 0,848Ht²/t90 ;  OR = 1,15·OQ</span>
+<span class="f">Ss = H·Cα/(1+ep)·log(t2/t1) ;  Cαε = Cα/(1+ep)</span>
+<span class="f">Lapangan: garis B(e0,p'c) → C(0,42e0)</span></div>
+
+<div class="card" style="--c:#d81b60"><h3>9. Mohr &amp; kuat geser</h3>
+<span class="f">τf = c + σ tan φ</span>
+<span class="f">C = (σ1+σ3)/2 ;  R = (σ1−σ3)/2 ;  σ1 = σ3 + Δσf</span>
+<span class="f">σθ = C + R cos2θ ;  τθ = R sin2θ ;  θf = 45° + φ/2</span>
+<span class="f">σ1 = σ3·tan²(45+φ/2) + 2c·tan(45+φ/2)</span>
+<span class="f">p–q: sin φ = tan α ;  c = a/cos φ</span>
+<span class="f">c = 0: sin φ = (σ1−σ3)/(σ1+σ3)</span>
+<span class="f">Di bidang runtuh: σf = C − R sin φ ;  τf = R cos φ</span>
+<span class="f">Efektif: σ' = σ − uf (lingkaran geser ke kiri)</span>
+<span class="f">2D: R = √[((σx−σy)/2)² + τ²] ;  tan 2θp = 2τ/(σx−σy)</span></div>
+
+<div class="card" style="--c:#ad1457"><h3>10. Uji geser lab</h3>
+<span class="f">Geser langsung: σ = N/A ;  τ = T/A</span>
+<span class="f">UCS: ε = ΔL/L ;  A = A0/(1−ε) ;  qu = P/A ;  cu = qu/2</span>
+<span class="f">Triaksial: A = A0(1 − ΔV/V0)/(1 − ΔL/L0)</span>
+<span class="f">σ'1 = σ1 − Δudf ;  σ'3 = σ3 − Δudf</span>
+<span class="f">UU: φu = 0, cu = Δσf/2</span></div>
+
+<div class="card" style="--c:#455a64"><h3>11. Sondir &amp; NPT</h3>
+<span class="f">Ac = ¼πDc² ;  Api = ¼πDpi² ;  As = πDsLs</span>
+<span class="f">qc = Cw·Api/Ac ;  Kw = Tw − Cw ;  fs = Kw·Api/As</span>
+<span class="f">FR = fs/qc × 100% ;  Tf = Σ fs × interval</span>
+<span class="f">Interval 20 cm ;  10–20 mm/s</span>
+<span class="f">NPT: 5 kali per titik → UCS tak langsung</span></div>
+
+<div class="card" style="--c:#2e7d32"><h3>12. Perbaikan tanah</h3>
+<span class="f">SN = 1,7√(3/D50² + 1/D20² + 1/D10²)</span>
+<span class="f">Vs = V/(1+e) tetap → V galian = Vs(1+e pit)</span>
+<span class="f">U = log(1+Δσ'p/σ'0)/log[1+(Δσ'p/σ'0)(1+Δσ'f/Δσ'p)]</span>
+<span class="f">n = de/2rw ;  Tr = Cvr·t/de² ;  Ur = 1 − e^(−8Tr/m)</span>
+<span class="f">Uv,r = 1 − (1−Ur)(1−Uv)</span></div>
+</div>
+<div class="box tips" style="margin-top:20px"><b class="bl">Konversi cepat</b><div class="kv"><span>1 kg/cm² ≈ 98,1 kPa</span><span>1 g/cm³ → 9,81 kN/m³</span><span>1 m²/tahun = 10⁴ cm² / 525.600 menit ≈ 0,019 cm²/menit</span><span>1 hari = 1440 menit</span><span>1 tahun = 525.600 menit</span><span>cm²/menit × 43.200 = cm²/bulan</span></div></div>
+</div></div>
+</section>
+<section class="view" id="v-grafik">
+<div class="vhead blue"><div class="wrap"><h2>Grafik dan diagram interaktif</h2><p>Geser, ketik, dan lihat tanah "bereaksi". Semua angka dihitung langsung di halaman ini. Tombol preset mengisi data dari soal UAS dan contoh slide.</p></div></div>
+<div class="band"><div class="wrap">
+<div class="presets" style="margin-bottom:16px" id="labnav">
+<a class="btn sm ghost" href="#grafik" data-go="lab-stress">Profil tegangan + MAT</a>
+<a class="btn sm ghost" href="#grafik" data-go="lab-mohr">Lingkaran Mohr</a>
+<a class="btn sm ghost" href="#grafik" data-go="lab-proc">Kurva Proktor</a>
+<a class="btn sm ghost" href="#grafik" data-go="lab-cons">Konsolidasi</a>
+<a class="btn sm ghost" href="#grafik" data-go="lab-phase">Fase tanah</a>
+<a class="btn sm ghost" href="#grafik" data-go="lab-slope">Lereng &amp; piping</a>
+<a class="btn sm ghost" href="#grafik" data-go="lab-plast">Bagan plastisitas</a>
+</div>
+
+<article class="chap" id="lab-stress" style="--c:#0b6fbf"><h3><small>Grafik 1</small>Profil tegangan dengan muka air tanah</h3>
+<div class="box bayi"><b class="bl">Coba ini</b><p>Geser MAT ke atas: garis biru (u) membesar, garis merah (σ') mengecil. Itulah kenapa tanah melemah setelah hujan. Tambah kapiler: u jadi negatif di atas MAT.</p></div>
+<div class="lab"><div class="ctl">
+<div class="presets"><button class="btn sm blue" data-sp="1A">UAS 1A</button><button class="btn sm ghost" data-sp="1B">1B banjir</button><button class="btn sm ghost" data-sp="1C">1C kemarau</button><button class="btn sm ghost" data-sp="1D">1D kapiler</button></div>
+<label>Kedalaman MAT: <span id="s-matv"></span> m<input type="range" id="s-mat" min="0" max="11" step="0.1"></label>
+<label>Tinggi kapiler di atas MAT: <span id="s-capv"></span> m<input type="range" id="s-cap" min="0" max="3" step="0.1"></label>
+<div class="scroll"><table class="tb" id="s-layers"><thead><tr><th>Lapis</th><th>Tebal (m)</th><th>γ (kN/m³)</th><th>γsat</th></tr></thead><tbody></tbody></table></div>
+<label>Titik A pada kedalaman (m)<input type="number" id="s-za" step="0.1"></label>
+</div>
+<div><div class="fig tall" id="fig-stress"></div><div class="out" id="out-stress"></div></div></div>
+</article>
+
+<article class="chap" id="lab-mohr" style="--c:#d81b60"><h3><small>Grafik 2</small>Tiga lingkaran Mohr dan garis keruntuhan</h3>
+<div class="box bayi"><b class="bl">Coba ini</b><p>Ketik σ3 dan Δσf tiap sampel. Halaman menghitung σ1, pusat, jari-jari, lalu c dan φ dengan cara p–q (regresi 3 titik puncak). Centang "efektif" lalu isi uf: lingkaran bergeser ke kiri tapi ukurannya sama.</p></div>
+<div class="lab"><div class="ctl">
+<div class="presets"><button class="btn sm" data-mp="cd">UAS 2B (CD)</button><button class="btn sm ghost" data-mp="cu">2C (CU)</button><button class="btn sm ghost" data-mp="uu">2D (UU)</button></div>
+<div class="scroll"><table class="tb" id="m-tab"><thead><tr><th>#</th><th>σ3</th><th>Δσf</th><th>uf</th></tr></thead><tbody></tbody></table></div>
+<label style="display:flex;gap:8px;align-items:center;font-weight:800"><input type="checkbox" id="m-eff" style="width:22px;min-height:22px"> Tampilkan lingkaran efektif (σ − uf)</label>
+</div>
+<div><div class="fig tall" id="fig-mohr"></div><div class="out" id="out-mohr"></div></div></div>
+</article>
+
+<article class="chap" id="lab-proc" style="--c:#e0a000"><h3><small>Grafik 3</small>Kurva pemadatan Proktor + garis ZAV</h3>
+<div class="box bayi"><b class="bl">Coba ini</b><p>Isi berat tanah basah dalam silinder (W2 − W1) dan kadar airnya. Puncak kurva = w optimum dan γd maksimum. Garis putus-putus = ZAV (S = 100%), tidak pernah bisa dilewati.</p></div>
+<div class="lab"><div class="ctl">
+<div class="presets"><button class="btn sm sun" data-pp="p3">Contoh P3</button><button class="btn sm ghost" data-pp="add">+ baris</button><button class="btn sm ghost" data-pp="del">− baris</button></div>
+<div class="row"><label>Volume silinder (cm³)<input type="number" id="p-v" step="1"></label><label>Gs<input type="number" id="p-gs" step="0.01"></label></div>
+<div class="scroll"><table class="tb" id="p-tab"><thead><tr><th>#</th><th>W2−W1 (g)</th><th>w (%)</th><th>ρd</th></tr></thead><tbody></tbody></table></div>
+</div>
+<div><div class="fig" id="fig-proc"></div><div class="out" id="out-proc"></div></div></div>
+</article>
+
+<article class="chap" id="lab-cons" style="--c:#6d4c41"><h3><small>Grafik 4</small>Konsolidasi: berapa turun dan berapa lama</h3>
+<div class="box bayi"><b class="bl">Coba ini</b><p>Atur tebal lempung, jenis drainase, Cv, dan beban. Grafik kiri: e–log p' (jalur dari p'0 ke p'1 melewati p'c). Grafik kanan: penurunan terhadap waktu. Ubah drainase dari 2 arah ke 1 arah: waktunya jadi 4 kali lebih lama!</p></div>
+<div class="lab"><div class="ctl">
+<div class="presets"><button class="btn sm" data-cp="k1">Contoh K1 (NC)</button><button class="btn sm ghost" data-cp="k2">K2 (OC)</button><button class="btn sm ghost" data-cp="d147">Das 14.7</button></div>
+<div class="row"><label>Tebal H (m)<input type="number" id="c-h" step="0.1"></label><label>e0<input type="number" id="c-e0" step="0.01"></label></div>
+<div class="row"><label>Cc<input type="number" id="c-cc" step="0.01"></label><label>Cr<input type="number" id="c-cr" step="0.01"></label></div>
+<div class="row3"><label>p'0 (kPa)<input type="number" id="c-p0"></label><label>Δp (kPa)<input type="number" id="c-dp"></label><label>p'c (kPa)<input type="number" id="c-pc"></label></div>
+<div class="row"><label>Cv (m²/tahun)<input type="number" id="c-cv" step="0.01"></label><label>Drainase<select id="c-dr"><option value="2">2 arah (Hdr = H/2)</option><option value="1">1 arah (Hdr = H)</option></select></label></div>
+<label>Lihat waktu t = <span id="c-tv"></span> tahun<input type="range" id="c-t" min="-2" max="2" step="0.01"></label>
+</div>
+<div><div class="grid two"><div class="fig short" id="fig-elog"></div><div class="fig short" id="fig-st"></div></div><div class="out" id="out-cons"></div></div></div>
+</article>
+
+<article class="chap" id="lab-phase" style="--c:#c8552b"><h3><small>Grafik 5</small>Kalkulator diagram fase tanah</h3>
+<div class="box bayi"><b class="bl">Coba ini</b><p>Isi Gs, e, dan w. Kotak di kanan digambar sesuai proporsi volume: coklat = butir, biru = air, putih = udara. Kalau w terlalu besar sampai S &gt; 100%, berarti angkanya mustahil.</p></div>
+<div class="lab"><div class="ctl">
+<div class="presets"><button class="btn sm" data-fp="11">Das 1.1</button><button class="btn sm ghost" data-fp="sat">Jenuh</button><button class="btn sm ghost" data-fp="dry">Kering</button></div>
+<label>Gs: <span id="f-gsv"></span><input type="range" id="f-gs" min="2.4" max="2.9" step="0.01"></label>
+<label>Angka pori e: <span id="f-ev"></span><input type="range" id="f-e" min="0.2" max="2" step="0.01"></label>
+<label>Kadar air w: <span id="f-wv"></span> %<input type="range" id="f-w" min="0" max="80" step="0.5"></label>
+</div>
+<div><div class="fig" id="fig-phase"></div><div class="out" id="out-phase"></div></div></div>
+</article>
+
+<article class="chap" id="lab-slope" style="--c:#00897b"><h3><small>Grafik 6</small>Lereng tak hingga dan piping</h3>
+<div class="box bayi"><b class="bl">Coba ini</b><p>Naikkan m (muka air di lereng) dari 0 ke 1: FS turun, dan di bawah garis merah FS = 1 lereng longsor. Drainase menjaga m tetap kecil. Di kotak piping, perpanjang L (sheet pile) supaya FS ≥ 3.</p></div>
+<div class="lab"><div class="ctl">
+<div class="presets"><button class="btn sm" data-lp="3b">UAS 3B</button><button class="btn sm ghost" data-lp="3a">UAS 3A</button></div>
+<label>Kemiringan β: <span id="l-bv"></span>°<input type="range" id="l-b" min="5" max="45" step="0.5"></label>
+<label>Muka air m = hw/H: <span id="l-mv"></span><input type="range" id="l-m" min="0" max="1" step="0.01"></label>
+<div class="row"><label>H (m)<input type="number" id="l-h" step="0.1"></label><label>c' (kPa)<input type="number" id="l-c" step="0.5"></label></div>
+<div class="row3"><label>φ' (°)<input type="number" id="l-phi" step="0.5"></label><label>γ<input type="number" id="l-g" step="0.1"></label><label>γsat<input type="number" id="l-gs" step="0.1"></label></div>
+<h4 style="margin:8px 0 0">Piping</h4>
+<div class="row"><label>Gs<input type="number" id="pp-gs" step="0.01"></label><label>e<input type="number" id="pp-e" step="0.01"></label></div>
+<div class="row"><label>Δh (m)<input type="number" id="pp-dh" step="0.1"></label><label>L jalur (m)<input type="number" id="pp-l" step="0.1"></label></div>
+</div>
+<div><div class="fig" id="fig-slope"></div><div class="out" id="out-slope"></div></div></div>
+</article>
+
+<article class="chap" id="lab-plast" style="--c:#5a3a2a"><h3><small>Grafik 7</small>Bagan plastisitas USCS + cek gradasi</h3>
+<div class="box bayi"><b class="bl">Coba ini</b><p>Isi LL dan PL: titiknya muncul di bagan dan namanya (CL, CH, ML, MH) langsung keluar. Isi D10, D30, D60 untuk tahu gradasinya baik atau buruk.</p></div>
+<div class="lab"><div class="ctl">
+<div class="presets"><button class="btn sm" data-tp="p6">Contoh P6</button><button class="btn sm ghost" data-tp="f">Tanah F (1.7)</button><button class="btn sm ghost" data-tp="c">Tanah C</button></div>
+<div class="row"><label>LL (%)<input type="number" id="t-ll" step="0.1"></label><label>PL (%)<input type="number" id="t-pl" step="0.1"></label></div>
+<div class="row3"><label>D10 (mm)<input type="number" id="t-d10" step="0.01"></label><label>D30<input type="number" id="t-d30" step="0.01"></label><label>D60<input type="number" id="t-d60" step="0.01"></label></div>
+<label>Jenis butir kasar<select id="t-kind"><option value="S">Pasir (syarat Cu ≥ 6)</option><option value="G">Kerikil (syarat Cu ≥ 4)</option></select></label>
+</div>
+<div><div class="fig" id="fig-plast"></div><div class="out" id="out-plast"></div></div></div>
+</article>
+</div></div>
+</section>
+<section class="view" id="v-hafalan">
+<div class="vhead" style="background:#7b4bd1"><div class="wrap"><h2>Hafalan</h2><p>Klik kartu untuk membalik. Tandai "hafal" kalau sudah nempel; tandanya tersimpan di browser ini. Di bawahnya ada daftar angka keramat yang sering keluar di soal.</p></div></div>
+<div class="band"><div class="wrap">
+<div class="presets" id="fc-filter" style="margin-bottom:10px"></div>
+<div class="presets" style="margin-bottom:16px"><button class="btn sm blue" id="fc-shuffle">Acak urutan</button><button class="btn sm ghost" id="fc-flipall">Balik semua</button><button class="btn sm ghost" id="fc-hideknown">Sembunyikan yang sudah hafal</button><span class="kv" style="margin:0"><span id="fc-count"></span></span></div>
+<div class="fc-grid" id="fc-grid"></div>
+<h2 style="margin-top:40px">Angka keramat (wajib hafal)</h2>
+<div class="scroll"><table class="tb stack"><thead><tr><th>Apa</th><th>Angka</th><th>Konteks</th></tr></thead><tbody id="numtab"></tbody></table></div>
+<h2 style="margin-top:40px">Jembatan keledai</h2>
+<div class="grid">
+<div class="card"><b>"SeWaGes"</b><p><b>S·e = w·Gs</b>. Baca: "Si e (S·e) sama dengan Wa-Ges (w·Gs)".</p></div>
+<div class="card"><b>"Atas γ, bawah γsat"</b><p>Di atas MAT pakai γ, di bawah MAT pakai γsat, dan u dihitung dari MAT.</p></div>
+<div class="card"><b>"Pasir constant, lempung falling"</b><p>Air lewat pasir cepat → bisa dijaga konstan. Lempung lambat → lihat air turun pelan.</p></div>
+<div class="card"><b>"197 setengah, 848 sembilan puluh"</b><p>Tv50 = 0,197, Tv90 = 0,848. Log-waktu pakai t50, akar-waktu pakai t90 (OR = 1,15 OQ).</p></div>
+<div class="card"><b>"45 tambah setengah phi"</b><p>Bidang runtuh θ = 45° + φ/2 dan Nφ = tan²(45° + φ/2).</p></div>
+<div class="card"><b>"Sinus sama dengan tangen"</b><p>Di diagram p–q: sin φ = tan α, dan c = a/cos φ.</p></div>
+<div class="card"><b>"Cw dulu, Tw kemudian"</b><p>Sondir: 4 cm pertama baca konus saja (Cw), 4 cm kedua konus + selimut (Tw). Kw = Tw − Cw.</p></div>
+<div class="card"><b>"25 ketukan, 3 mm retak"</b><p>LL dibaca di 25 ketukan. PL saat batang retak di Ø 3 mm.</p></div>
+<div class="card"><b>"Seperempat, dobel tiap hari"</b><p>Konsolidasi: mulai 0,25 kg/cm², dikali 2 tiap 24 jam sampai 8 kg/cm².</p></div>
+</div>
+</div></div>
+</section>
+
+<section class="view" id="v-glosarium">
+<div class="vhead rock"><div class="wrap"><h2>Glosarium A–Z</h2><p>Kamus istilah Mekanika Tanah dalam bahasa sederhana. Ketik untuk mencari, atau pilih huruf.</p></div></div>
+<div class="band"><div class="wrap">
+<label style="display:block;max-width:520px;font-weight:800">Cari istilah<input type="search" id="gl-q" placeholder="mis. konsolidasi, piping, OCR"></label>
+<div class="letters" id="gl-letters"></div>
+<p class="note" id="gl-count"></p>
+<div class="gl" id="gl-list"></div>
+</div></div>
+</section>
+
+<section class="view" id="v-aplikasi">
+<div class="vhead leaf"><div class="wrap"><h2>Aplikasi di teknik sipil dan lingkungan</h2><p>Kenapa semua ini penting? Karena setiap parameter dipakai untuk memutuskan sesuatu yang nyata: tebal timbunan jalan, jenis pondasi, lapisan dasar TPA, atau cara menyelamatkan lereng.</p></div></div>
+<div class="band"><div class="wrap">
+<div class="presets" id="ap-filter" style="margin-bottom:16px"><button class="btn sm" data-af="all">Semua</button><button class="btn sm ghost" data-af="sipil">Sipil</button><button class="btn sm ghost" data-af="lingkungan">Lingkungan</button></div>
+<div class="grid" id="ap-grid"></div>
+</div></div>
+</section>
+
+<section class="view" id="v-latihan">
+<div class="vhead pink"><div class="wrap"><h2>Latihan soal</h2><p>Dua mode: <b>Kuis teori</b> (pilihan ganda + alasan) dan <b>Generator hitungan</b> (angka acak tanpa batas, jawabanmu dicek, langkahnya bisa dibuka satu per satu).</p></div></div>
+<div class="band"><div class="wrap">
+<div class="presets" style="margin-bottom:18px"><button class="btn" id="lt-quiz">Kuis teori</button><button class="btn ghost" id="lt-gen">Generator hitungan</button></div>
+<div id="quizbox">
+<div class="score"><span id="qz-score">Skor 0/0</span><select id="qz-topic" style="width:auto;min-height:36px;padding:4px 8px"></select><button class="btn sm ghost" id="qz-new" style="background:#fff">Acak ulang</button></div>
+<div id="qz-list"></div>
+</div>
+<div id="genbox" class="hidden">
+<div class="gen"><div class="types" id="gen-types"></div>
+<div class="card" id="gen-card"><h3 id="gen-title"></h3><div class="box soal" id="gen-q"></div>
+<div class="ans"><label style="font-weight:800" id="gen-lab"></label><input type="text" inputmode="decimal" id="gen-in" placeholder="jawabanmu"><button class="btn blue" id="gen-check">Cek</button><span class="verdict" id="gen-v"></span></div>
+<div class="steps" id="gen-steps"></div>
+<div class="pctl"><button class="btn" id="gen-next">Langkah berikutnya</button><button class="btn ghost" id="gen-all">Tampilkan semua</button><button class="btn sun" id="gen-new">Soal baru</button></div>
+<p class="note">Toleransi pengecekan ±2%. Pakai koma atau titik untuk desimal.</p></div></div>
+</div>
+</div></div>
+</section>
+
+<section class="view" id="v-soal-lama">
+<div class="vhead" style="background:#0b6fbf"><div class="wrap"><h2>Soal sebelumnya + pembahasan</h2><p>Semua soal dari dokumen pembahasan: Fokus UAS (A1–A3), Das 1.1–1.10, Das 14.1–14.10, dan contoh slide (K1–K5, P1–P10). Baca soal, coba sendiri dulu, lalu buka langkahnya satu per satu.</p></div></div>
+<div class="band"><div class="wrap" id="soalbody">
+<div class="pindex">
+<b>BAGIAN A</b>
+<a href="#soal-lama" data-go="p-soal-uas-1a-kondisi-awal">Soal UAS 1A</a>
+<a href="#soal-lama" data-go="p-soal-uas-1b-mat-naik-sampai-permukaan-mi">Soal UAS 1B</a>
+<a href="#soal-lama" data-go="p-soal-uas-1c-mat-turun-ke-5-m-kemarau-pem">Soal UAS 1C</a>
+<a href="#soal-lama" data-go="p-soal-uas-1d-ada-kenaikan-kapiler-1-m">Soal UAS 1D</a>
+<a href="#soal-lama" data-go="p-soal-uas-1e-lempung-di-atas-lapisan-pasi">Soal UAS 1E</a>
+<a href="#soal-lama" data-go="p-soal-uas-2a-lingkaran-mohr-dari-satu-ele">Soal UAS 2A</a>
+<a href="#soal-lama" data-go="p-soal-uas-2b-tiga-lingkaran-mohr-dari-uji">Soal UAS 2B</a>
+<a href="#soal-lama" data-go="p-soal-uas-2c-uji-cu-dengan-tekanan-air-po">Soal UAS 2C</a>
+<a href="#soal-lama" data-go="p-soal-uas-2d-uji-uu-tiga-lingkaran-sama-b">Soal UAS 2D</a>
+<a href="#soal-lama" data-go="p-soal-uas-3a-gradien-kritis-dan-fs-piping">Soal UAS 3A</a>
+<a href="#soal-lama" data-go="p-soal-uas-3b-lereng-tak-hingga-pengaruh-m">Soal UAS 3B</a>
+<a href="#soal-lama" data-go="p-soal-uas-3c-cek-bahan-filter-untuk-subdr">Soal UAS 3C</a>
+<b>BAGIAN B</b>
+<a href="#soal-lama" data-go="p-soal-1-1">Soal 1.1</a>
+<a href="#soal-lama" data-go="p-soal-1-2">Soal 1.2</a>
+<a href="#soal-lama" data-go="p-soal-1-3">Soal 1.3</a>
+<a href="#soal-lama" data-go="p-soal-1-4">Soal 1.4</a>
+<a href="#soal-lama" data-go="p-soal-1-5">Soal 1.5</a>
+<a href="#soal-lama" data-go="p-soal-1-6-klasifikasi-aashto-dan-indeks-k">Soal 1.6</a>
+<a href="#soal-lama" data-go="p-soal-1-7-klasifikasi-uscs">Soal 1.7</a>
+<a href="#soal-lama" data-go="p-soal-1-8">Soal 1.8</a>
+<a href="#soal-lama" data-go="p-soal-1-9">Soal 1.9</a>
+<a href="#soal-lama" data-go="p-soal-1-10">Soal 1.10</a>
+<b>BAGIAN C</b>
+<a href="#soal-lama" data-go="p-soal-14-1">Soal 14.1</a>
+<a href="#soal-lama" data-go="p-soal-14-2">Soal 14.2</a>
+<a href="#soal-lama" data-go="p-soal-14-3">Soal 14.3</a>
+<a href="#soal-lama" data-go="p-soal-14-4">Soal 14.4</a>
+<a href="#soal-lama" data-go="p-soal-14-5-dan-14-6-suitability-number-sn">Soal 14.5 dan 14.6</a>
+<a href="#soal-lama" data-go="p-soal-14-7-pra-pembebanan-precompression">Soal 14.7</a>
+<a href="#soal-lama" data-go="p-soal-14-8">Soal 14.8</a>
+<a href="#soal-lama" data-go="p-soal-14-9-drainase-vertikal-pasir-sand-d">Soal 14.9</a>
+<a href="#soal-lama" data-go="p-soal-14-10">Soal 14.10</a>
+<b>BAGIAN D</b>
+<a href="#soal-lama" data-go="p-contoh-k1-penurunan-lempung-nc">Contoh K1</a>
+<a href="#soal-lama" data-go="p-contoh-k2-penurunan-lempung-oc">Contoh K2</a>
+<a href="#soal-lama" data-go="p-contoh-k3-cv-dari-grafik-di-slide">Contoh K3</a>
+<a href="#soal-lama" data-go="p-contoh-k4-waktu-penurunan-di-lapangan">Contoh K4</a>
+<a href="#soal-lama" data-go="p-contoh-k5-konsolidasi-sekunder">Contoh K5</a>
+<a href="#soal-lama" data-go="p-contoh-p1-kadar-air-dan-kepadatan-core-c">Contoh P1</a>
+<a href="#soal-lama" data-go="p-contoh-p2-berat-jenis-piknometer">Contoh P2</a>
+<a href="#soal-lama" data-go="p-contoh-p3-proktor-standar">Contoh P3</a>
+<a href="#soal-lama" data-go="p-contoh-p4-sandcone">Contoh P4</a>
+<a href="#soal-lama" data-go="p-contoh-p5-gradasi-cu-dan-cc">Contoh P5</a>
+<a href="#soal-lama" data-go="p-contoh-p6-batas-cair-dan-plastis">Contoh P6</a>
+<a href="#soal-lama" data-go="p-contoh-p7-permeabilitas-constant-head-da">Contoh P7</a>
+<a href="#soal-lama" data-go="p-contoh-p8-geser-langsung">Contoh P8</a>
+<a href="#soal-lama" data-go="p-contoh-p9-ucs">Contoh P9</a>
+<a href="#soal-lama" data-go="p-contoh-p10-sondir">Contoh P10</a>
+<b>LAMPIRAN</b>
+</div>
+<h2 class="part">BAGIAN A — FOKUS UAS MEKTAN</h2>
+<p>Bagian ini dibuat paling detail karena tiga topik ini yang ditekankan untuk UAS: (1) muka air tanah dan tegangan di suatu titik, (2) diagram Mohr dengan tiga lingkaran, dan (3) piping serta cara mengalirkan air hujan lewat tanah tanpa membuat lereng longsor. Soal-soal di bagian ini adalah <strong>soal latihan buatan</strong> yang meniru bentuk soal UAS, lengkap dengan angka, gambar, dan langkah.</p>
+<h3>A1. Muka Air Tanah dan Tegangan di Titik A</h3>
+<h4>Konsep dasar (wajib paham dulu)</h4>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Bayangkan kamu berdiri di dasar kolam renang yang diisi pasir dan air. Di atas kepalamu ada tumpukan pasir dan air. <strong>Semua berat itu menekan kamu</strong> → itulah <strong>tegangan total (σ)</strong>.</p><p>Tapi air di sela-sela pasir juga mendorong ke segala arah, seperti air di dalam balon. Dorongan air ini disebut <strong>tekanan air pori (u)</strong>.</p><p>Yang benar-benar "dipikul" oleh butir pasir (yang saling menekan dan bergesekan) hanyalah sisanya: <strong>tegangan efektif σ' = σ − u</strong>. Tegangan efektif inilah yang menentukan kekuatan tanah dan penurunan. Kalau u naik (misalnya setelah hujan), σ' turun → tanah jadi lemah.</p></div>
+<p><strong>Rumus yang dipakai:</strong></p>
+<p>σ = Σ (γ · h) (jumlah berat tiap lapisan di atas titik)</p>
+<p>u = γw · hw (hw = tinggi air di atas titik, γw = 9,81 kN/m³)</p>
+<p>σ' = σ − u</p>
+<ul>
+<li><p>Di <strong>atas</strong> muka air tanah (MAT): pakai γ (berat volume lembap/kering), u = 0.</p></li>
+<li><p>Di <strong>bawah</strong> MAT: pakai γsat (berat volume jenuh), u = γw × jarak dari MAT ke titik.</p></li>
+<li><p>Cara cepat di bawah MAT: σ' bertambah sebesar γ' · h, dengan γ' = γsat − γw (berat volume terendam).</p></li>
+<li><p>Di zona kapiler (di atas MAT tapi jenuh): pakai γsat, dan u <strong>negatif</strong>: u = −γw × tinggi di atas MAT.</p></li>
+</ul>
+<article class="prob" id="p-soal-uas-1a-kondisi-awal"><h4>Soal UAS 1A — Kondisi awal</h4><div class="box soal"><p>Profil tanah: 0–3 m pasir lembap (γ = 17 kN/m³); MAT berada di kedalaman 3 m; 3–5 m pasir jenuh (γsat = 19 kN/m³); 5–11 m lempung jenuh (γsat = 18,5 kN/m³). Titik A berada di dasar lapisan lempung (z = 11 m). Hitung σ, u, dan σ' di titik A, dan gambarkan diagram tegangannya sepanjang kedalaman. γw = 9,81 kN/m³.</p></div><div class="steps" data-n="9"><div class="step"><p><strong>Diketahui:</strong> γ pasir lembap = 17; γsat pasir = 19; γsat lempung = 18,5 (kN/m³); MAT −3 m; titik A di −11 m.</p></div><div class="step"><p><strong>Ditanya:</strong> σA, uA, σ'A + diagram.</p></div><div class="step"><p><strong>Langkah 1 — Gambar profil tanah dulu.</strong> Ini kebiasaan wajib saat ujian: gambar lapisan, tulis γ tiap lapisan, tandai MAT (▽) dan titik A.</p></div><div class="step"><p><strong>Langkah 2 — Hitung tegangan total σ dari atas ke bawah (tumpuk lapis per lapis):</strong></p><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>Kedalaman</strong></th>
+<th><strong>Perhitungan σ</strong></th>
+<th><strong>σ (kPa)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 m</td>
+<td>permukaan</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3 m (MAT)</td>
+<td>17 × 3</td>
+<td>51,00</td>
+</tr>
+<tr>
+<td>5 m</td>
+<td>51 + 19 × 2</td>
+<td>89,00</td>
+</tr>
+<tr>
+<td>11 m (A)</td>
+<td>89 + 18,5 × 6</td>
+<td>200,00</td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><p><strong>Langkah 3 — Hitung tekanan air pori u.</strong> Air hanya ada di bawah MAT, jadi tinggi air di atas titik = kedalaman titik − 3 m.</p><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>Kedalaman</strong></th>
+<th><strong>hw (m)</strong></th>
+<th><strong>u = 9,81 × hw (kPa)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 m</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3 m</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5 m</td>
+<td>2</td>
+<td>19,62</td>
+</tr>
+<tr>
+<td>11 m (A)</td>
+<td>8</td>
+<td>78,48</td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><p><strong>Langkah 4 — Tegangan efektif σ' = σ − u.</strong></p><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>Kedalaman</strong></th>
+<th><strong>σ</strong></th>
+<th><strong>u</strong></th>
+<th><strong>σ' = σ − u</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 m</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3 m</td>
+<td>51,00</td>
+<td>0</td>
+<td>51,00</td>
+</tr>
+<tr>
+<td>5 m</td>
+<td>89,00</td>
+<td>19,62</td>
+<td>69,38</td>
+</tr>
+<tr>
+<td>11 m (A)</td>
+<td>200,00</td>
+<td>78,48</td>
+<td>121,52</td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><p><strong>Cek dengan cara cepat:</strong> σ'A = 17(3) + (19 − 9,81)(2) + (18,5 − 9,81)(6) = 51 + 18,38 + 52,14 = 121,52 kPa ✔ (sama).</p></div><div class="step"><figure class="pic"><img src="img/g1.webp" alt="Gambar 1. Profil tanah dan diagram σ, u, σ' (kondisi awal). Perhatikan: garis σ' "patah" (" loading="lazy"><figcaption>Gambar 1. Profil tanah dan diagram σ, u, σ' (kondisi awal). Perhatikan: garis σ' "patah" (kemiringannya berkurang) di bawah MAT karena yang dipakai γ' bukan γsat.</figcaption></figure></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>σA = <strong>200,00 kPa</strong>; uA = <strong>78,48 kPa</strong>; σ'A = <strong>121,52 kPa</strong></p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (9 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-uas-1b-mat-naik-sampai-permukaan-mi"><h4>Soal UAS 1B — MAT naik sampai permukaan (misalnya banjir)</h4><div class="box soal"><p>Dengan data yang sama, MAT naik ke permukaan tanah. Pasir 0–5 m menjadi jenuh (γsat = 19 kN/m³). Hitung σ, u, σ' di titik A.</p></div><div class="steps" data-n="5"><div class="step"><p>σA = 19 × 5 + 18,5 × 6 = 95 + 111 = <strong>206,00 kPa</strong></p></div><div class="step"><p>uA = 9,81 × 11 = <strong>107,91 kPa</strong></p></div><div class="step"><p>σ'A = 206,00 − 107,91 = <strong>98,09 kPa</strong></p></div><div class="step"><figure class="pic"><img src="img/g2.webp" alt="Gambar 2. Diagram tegangan ketika MAT di permukaan." loading="lazy"><figcaption>Gambar 2. Diagram tegangan ketika MAT di permukaan.</figcaption></figure></div><div class="step"><div class="box bayi"><b class="bl">Bahasa bayi</b><p>Walaupun tegangan total naik sedikit (200 → 206), tegangan efektif <strong>turun</strong> dari 121,5 menjadi 98,1 kPa (turun ±19%). Artinya butir tanah "dipeluk" lebih lemah oleh tetangganya → kuat geser turun. Inilah sebabnya lereng sering longsor setelah hujan lebat.</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (5 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-uas-1c-mat-turun-ke-5-m-kemarau-pem"><h4>Soal UAS 1C — MAT turun ke −5 m (kemarau/pemompaan)</h4><div class="box soal"><p>MAT turun ke kedalaman 5 m. Pasir 3–5 m sekarang lembap dengan γ = 17,5 kN/m³. Hitung σ, u, σ' di A dan jelaskan akibatnya pada lempung.</p></div><div class="steps" data-n="5"><div class="step"><p>σA = 17 × 3 + 17,5 × 2 + 18,5 × 6 = 51 + 35 + 111 = <strong>197,00 kPa</strong></p></div><div class="step"><p>uA = 9,81 × (11 − 5) = <strong>58,86 kPa</strong></p></div><div class="step"><p>σ'A = 197,00 − 58,86 = <strong>138,14 kPa</strong></p></div><div class="step"><figure class="pic"><img src="img/g3.webp" alt="Gambar 3. Diagram tegangan ketika MAT turun ke −5 m." loading="lazy"><figcaption>Gambar 3. Diagram tegangan ketika MAT turun ke −5 m.</figcaption></figure></div><div class="step"><p>Akibatnya σ' di lempung naik ±16,6 kPa (dari 121,5 menjadi 138,1). Penambahan tegangan efektif ini bekerja seperti beban baru, sehingga lempung <strong>mengalami konsolidasi dan permukaan tanah turun</strong> (fenomena penurunan tanah akibat pemompaan air tanah, misalnya di Jakarta dan Semarang).</p></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (5 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-uas-1d-ada-kenaikan-kapiler-1-m"><h4>Soal UAS 1D — Ada kenaikan kapiler 1 m</h4><div class="box soal"><p>Kembali ke kondisi awal (MAT −3 m), tetapi air naik secara kapiler 1 m di atas MAT sehingga pasir pada kedalaman 2–3 m jenuh (γsat = 19). Hitung σ, u, σ' di z = 2 m, 3 m, dan di titik A.</p></div><div class="steps" data-n="3"><div class="step"><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>z (m)</strong></th>
+<th><strong>σ (kPa)</strong></th>
+<th><strong>u (kPa)</strong></th>
+<th><strong>σ' (kPa)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2 (batas kapiler)</td>
+<td>17×2 = 34,00</td>
+<td>−9,81×1 = −9,81</td>
+<td>34 − (−9,81) = 43,81</td>
+</tr>
+<tr>
+<td>3 (MAT)</td>
+<td>34 + 19×1 = 53,00</td>
+<td>0</td>
+<td>53,00</td>
+</tr>
+<tr>
+<td>5</td>
+<td>53 + 19×2 = 91,00</td>
+<td>19,62</td>
+<td>71,38</td>
+</tr>
+<tr>
+<td>11 (A)</td>
+<td>91 + 18,5×6 = 202,00</td>
+<td>78,48</td>
+<td>123,52</td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><figure class="pic"><img src="img/g4.webp" alt="Gambar 4. Diagram tegangan dengan zona kapiler. Di zona kapiler u bernilai negatif (air "m" loading="lazy"><figcaption>Gambar 4. Diagram tegangan dengan zona kapiler. Di zona kapiler u bernilai negatif (air "menarik" butir), jadi σ' lebih besar daripada σ.</figcaption></figure></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>Di titik A: σ = 202,00 kPa; u = 78,48 kPa; σ' = <strong>123,52 kPa</strong>. Di z = 2 m, u = −9,81 kPa sehingga σ' = 43,81 kPa (lebih besar dari σ).</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (3 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-uas-1e-lempung-di-atas-lapisan-pasi"><h4>Soal UAS 1E — Lempung di atas lapisan pasir artesis (hubungan dengan piping/heave)</h4><div class="box soal"><p>Lapisan lempung setebal 4 m (γsat = 18 kN/m³) berada di atas lapisan pasir yang airnya bertekanan (artesis). Piezometer yang dipasang di pasir menunjukkan muka air naik 2 m di atas permukaan tanah. (a) Hitung σ' di dasar lempung (titik B). (b) Berapa kedalaman galian maksimum d sebelum dasar galian terangkat (heave)? (c) Hitung FS bila galian 0,5 m.</p></div><div class="steps" data-n="7"><div class="step"><figure class="pic"><img src="img/g5.webp" alt="Gambar 5. Galian di atas lapisan lempung yang diganjal pasir artesis." loading="lazy"><figcaption>Gambar 5. Galian di atas lapisan lempung yang diganjal pasir artesis.</figcaption></figure></div><div class="step"><p>(a) σB = 18 × 4 = 72,00 kPa. Tekanan air dari bawah: uB = 9,81 × (4 + 2) = 58,86 kPa. σ'B = 72,00 − 58,86 = <strong>13,14 kPa</strong> (kecil sekali!).</p></div><div class="step"><p>(b) Setelah digali sedalam d, berat lempung tersisa σB = 18(4 − d). Dasar galian mulai terangkat saat σB = uB:</p></div><div class="step"><p>18 (4 − d) = 58,86 → 4 − d = 3,27 → d = 0,73 m</p></div><div class="step"><p>(c) Untuk d = 0,5 m: FS = berat tanah tersisa / tekanan air ke atas = 18(3,5)/58,86 = 63/58,86 = <strong>1,07</strong> (hampir runtuh; biasanya diminta FS ≥ 1,2–1,5). Solusinya: turunkan tekanan air artesis dengan sumur pelepas tekanan (relief well) sebelum menggali.</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>(a) σ'B = 13,14 kPa; (b) d maks ≈ 0,73 m; (c) FS = 1,07 (tidak aman).</p></div></div><div class="step"><div class="box tips"><b class="bl">Tips ujian untuk soal muka air tanah</b><p>1) Selalu gambar profil dan beri tanda MAT.</p><p>2) Hitung σ dulu lapis per lapis, baru u, baru σ'.</p><p>3) Di atas MAT pakai γ, di bawah MAT pakai γsat. Jangan tertukar!</p><p>4) u dihitung dari MAT (bukan dari permukaan), kecuali ada kapiler atau artesis.</p><p>5) Satuan: γ dalam kN/m³ × m = kPa (kN/m²).</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (7 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<h3>A2. Diagram Mohr (Lingkaran Mohr) dan Kuat Geser</h3>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p>Ambil sepotong kecil tanah (kubus). Kubus itu ditekan dari atas (σ1, tekanan terbesar) dan dari samping (σ3, tekanan terkecil). Kalau kubus itu kita "iris" miring, di bidang irisan ada tekanan tegak lurus (σ) dan gaya yang ingin menggeser (τ).</p><p><strong>Lingkaran Mohr</strong> adalah "peta" yang menunjukkan semua pasangan (σ, τ) untuk semua kemungkinan arah irisan. Tiap titik di lingkaran = satu arah bidang.</p><p>Tanah runtuh kalau ada satu bidang yang τ-nya mencapai kekuatan tanah. Kekuatan tanah digambar sebagai garis lurus <strong>τ = c + σ tan φ</strong> (selubung Mohr–Coulomb). Jadi: <strong>tanah runtuh saat lingkaran Mohr menyentuh garis itu.</strong></p><p>Dalam uji triaksial kita menguji 3 sampel dengan σ3 berbeda → dapat 3 lingkaran → tarik garis singgung ketiganya → dapat c (titik potong dengan sumbu τ) dan φ (kemiringan garis).</p></div>
+<p><strong>Rumus penting lingkaran Mohr:</strong></p>
+<p>Pusat C = (σ1 + σ3)/2 Jari-jari R = (σ1 − σ3)/2</p>
+<p>σθ = C + R cos 2θ τθ = R sin 2θ</p>
+<p>Bidang runtuh: θ = 45° + φ/2 (diukur dari bidang σ1 bekerja)</p>
+<p>σ1 = σ3 tan²(45° + φ/2) + 2c tan(45° + φ/2)</p>
+<p>sin φ = R / (C + c·cot φ) ; bila c = 0: sin φ = (σ1 − σ3)/(σ1 + σ3)</p>
+<p>Garis Kf (diagram p–q): q = a + p tan α, dengan sin φ = tan α dan c = a / cos φ</p>
+<article class="prob" id="p-soal-uas-2a-lingkaran-mohr-dari-satu-ele"><h4>Soal UAS 2A — Lingkaran Mohr dari satu elemen tanah</h4><div class="box soal"><p>Sebuah elemen tanah mengalami σv = 120 kPa (bidang horizontal), σh = 50 kPa (bidang vertikal), dan tegangan geser τ = 30 kPa. Tentukan: (a) σ1 dan σ3, (b) τ maksimum, (c) arah bidang utama, (d) tegangan normal dan geser pada bidang yang membentuk sudut 30° dari horizontal (searah jarum jam negatif, konvensi buku).</p></div><div class="steps" data-n="12"><div class="step"><p><strong>(a)</strong> Pusat dan jari-jari:</p></div><div class="step"><p>C = (120 + 50)/2 = 85 kPa</p></div><div class="step"><p>R = √[((120 − 50)/2)² + 30²] = √(35² + 30²) = √(1225 + 900) = √2125 = 46,10 kPa</p></div><div class="step"><p>σ1 = C + R = 85 + 46,10 = 131,10 kPa ; σ3 = C − R = 85 − 46,10 = 38,90 kPa</p></div><div class="step"><p><strong>(b)</strong> τmaks = R = <strong>46,10 kPa</strong> (terjadi di bidang 45° dari bidang utama).</p></div><div class="step"><p><strong>(c)</strong> tan 2θp = 2τ / (σv − σh) = 60/70 = 0,857 → 2θp = 40,60° → <strong>θp = 20,30°</strong>. Jadi bidang utama mayor miring 20,3° dari horizontal.</p></div><div class="step"><p><strong>(d)</strong> Rumus transformasi untuk θ = 30°:</p></div><div class="step"><p>σθ = (σv+σh)/2 + (σv−σh)/2·cos 2θ + τ sin 2θ = 85 + 35(0,5) + 30(0,866) = 128,48 kPa</p></div><div class="step"><p>τθ = −(σv−σh)/2·sin 2θ + τ cos 2θ = −35(0,866) + 30(0,5) = −15,31 kPa</p></div><div class="step"><p><strong>Cara grafis (metode kutub/pole):</strong> plot titik (120, −30) untuk bidang horizontal dan (50, +30) untuk bidang vertikal. Dari titik bidang horizontal tarik garis horizontal; perpotongannya dengan lingkaran adalah kutub P (50, −30). Dari P tarik garis sejajar bidang yang ditanya; perpotongan dengan lingkaran = tegangan di bidang itu.</p></div><div class="step"><figure class="pic"><img src="img/g6.webp" alt="Gambar 6. Elemen tanah dan lingkaran Mohr-nya, lengkap dengan kutub (pole)." loading="lazy"><figcaption>Gambar 6. Elemen tanah dan lingkaran Mohr-nya, lengkap dengan kutub (pole).</figcaption></figure></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>σ1 = 131,10 kPa; σ3 = 38,90 kPa; τmaks = 46,10 kPa; θp = 20,3°; pada bidang 30°: σ = 128,48 kPa, τ = 15,31 kPa (tanda negatif hanya arah).</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (12 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-uas-2b-tiga-lingkaran-mohr-dari-uji"><h4>Soal UAS 2B — TIGA lingkaran Mohr dari uji triaksial CD (soal hitungan utama)</h4><div class="box soal"><p>Tiga sampel pasir kelanauan diuji triaksial terkonsolidasi-terdrainase (CD). Data saat runtuh:</p><p>Sampel 1: σ3 = 50 kPa, beda tegangan Δσf = 135 kPa</p><p>Sampel 2: σ3 = 100 kPa, Δσf = 235 kPa</p><p>Sampel 3: σ3 = 150 kPa, Δσf = 335 kPa</p><p>Tentukan: (a) σ1 tiap sampel, (b) pusat &amp; jari-jari tiap lingkaran, (c) gambar ketiga lingkaran Mohr, (d) parameter kuat geser c dan φ (cara grafis, cara p–q, dan cara aljabar), (e) sudut bidang runtuh, (f) σ dan τ pada bidang runtuh tiap sampel, (g) cek apakah titik runtuh tepat di garis selubung, (h) prediksi σ1 saat runtuh bila σ3 = 200 kPa.</p></div><div class="steps" data-n="23"><div class="step"><p><strong>Langkah (a) — Hitung σ1.</strong> Ingat: σ1 = σ3 + Δσf (tegangan sel + tambahan dari piston).</p><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>Sampel</strong></th>
+<th><strong>σ3 (kPa)</strong></th>
+<th><strong>Δσf (kPa)</strong></th>
+<th><strong>σ1 = σ3 + Δσf (kPa)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>50</td>
+<td>135</td>
+<td>185</td>
+</tr>
+<tr>
+<td>2</td>
+<td>100</td>
+<td>235</td>
+<td>335</td>
+</tr>
+<tr>
+<td>3</td>
+<td>150</td>
+<td>335</td>
+<td>485</td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><p><strong>Langkah (b) — Pusat dan jari-jari lingkaran.</strong></p><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>Sampel</strong></th>
+<th><strong>C = (σ1+σ3)/2</strong></th>
+<th><strong>R = (σ1−σ3)/2</strong></th>
+<th><strong>Lingkaran memotong sumbu σ di</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>(185+50)/2 = 117,5</td>
+<td>(185−50)/2 = 67,5</td>
+<td>50 dan 185</td>
+</tr>
+<tr>
+<td>2</td>
+<td>(335+100)/2 = 217,5</td>
+<td>(335−100)/2 = 117,5</td>
+<td>100 dan 335</td>
+</tr>
+<tr>
+<td>3</td>
+<td>(485+150)/2 = 317,5</td>
+<td>(485−150)/2 = 167,5</td>
+<td>150 dan 485</td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><p><strong>Langkah (c) — Gambar.</strong> Sumbu mendatar = σ, sumbu tegak = τ, <strong>skala kedua sumbu HARUS sama</strong> (kalau tidak, lingkaran jadi elips dan sudut φ salah). Untuk tiap sampel: tandai σ3 dan σ1 di sumbu σ, tandai pusat C, lalu jangka dengan jari-jari R. Gambar cukup setengah lingkaran atas.</p></div><div class="step"><figure class="pic"><img src="img/g7.webp" alt="Gambar 7. Tiga lingkaran Mohr uji CD dan garis selubung keruntuhan. Bintang merah = titik " loading="lazy"><figcaption>Gambar 7. Tiga lingkaran Mohr uji CD dan garis selubung keruntuhan. Bintang merah = titik singgung (titik runtuh) tiap lingkaran.</figcaption></figure></div><div class="step"><p><strong>Langkah (d1) — Cara grafis.</strong> Tarik satu garis lurus yang menyinggung ketiga lingkaran. Baca titik potong dengan sumbu τ ≈ 10 kPa → c. Ukur sudut garis dengan horizontal ≈ 30° → φ.</p></div><div class="step"><p><strong>Langkah (d2) — Cara diagram p–q (paling teliti, cocok untuk 3 data).</strong> Titik puncak tiap lingkaran adalah (p, q) = (C, R): (117,5; 67,5), (217,5; 117,5), (317,5; 167,5).</p></div><div class="step"><p>kemiringan tan α = (167,5 − 67,5)/(317,5 − 117,5) = 100/200 = 0,500</p></div><div class="step"><p>a = q − p tan α = 67,5 − 117,5(0,5) = 8,75 kPa</p></div><div class="step"><p>sin φ = tan α = 0,5 → φ = arcsin 0,5 = 30,0°</p></div><div class="step"><p>c = a / cos φ = 8,75 / cos 30° = 8,75 / 0,866 = 10,10 kPa</p></div><div class="step"><figure class="pic"><img src="img/g8.webp" alt="Gambar 8. Diagram p–q: ketiga titik puncak lingkaran segaris (garis Kf)." loading="lazy"><figcaption>Gambar 8. Diagram p–q: ketiga titik puncak lingkaran segaris (garis Kf).</figcaption></figure></div><div class="step"><p><strong>Langkah (d3) — Cara aljabar (pakai dua sampel, cek dengan sampel ketiga).</strong> Rumus σ1 = σ3·Nφ + 2c√Nφ dengan Nφ = tan²(45° + φ/2).</p></div><div class="step"><p>Sampel 1 &amp; 3: 485 − 185 = Nφ (150 − 50) → Nφ = 300/100 = 3,00</p></div><div class="step"><p>√Nφ = tan(45° + φ/2) = 1,732 → 45° + φ/2 = 60° → φ = 30°</p></div><div class="step"><p>185 = 50(3) + 2c(1,732) → 35 = 3,464c → c = 10,10 kPa</p></div><div class="step"><p>Cek sampel 2: σ1 = 100(3) + 2(10,10)(1,732) = 300 + 35 = 335 kPa ✔</p></div><div class="step"><p><strong>Langkah (e) — Sudut bidang runtuh.</strong></p></div><div class="step"><p>θf = 45° + φ/2 = 45° + 15° = 60° (dari bidang horizontal, bidang tempat σ1 bekerja)</p></div><div class="step"><p>Di lingkaran Mohr, titik runtuh berada pada sudut 2θ = 120° dari titik σ1 (lihat garis titik-titik merah di Gambar).</p></div><div class="step"><p><strong>Langkah (f) — Tegangan pada bidang runtuh</strong> σf = C + R cos 2θ = C − R sin φ ; τf = R sin 2θ = R cos φ.</p><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>Sampel</strong></th>
+<th><strong>σf = C − 0,5R</strong></th>
+<th><strong>τf = 0,866R</strong></th>
+<th><strong>c + σf tan φ (cek)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>117,5 − 33,75 = 83,75</td>
+<td>58,46</td>
+<td>10,10 + 83,75(0,577) = 58,46 ✔</td>
+</tr>
+<tr>
+<td>2</td>
+<td>217,5 − 58,75 = 158,75</td>
+<td>101,76</td>
+<td>10,10 + 158,75(0,577) = 101,76 ✔</td>
+</tr>
+<tr>
+<td>3</td>
+<td>317,5 − 83,75 = 233,75</td>
+<td>145,06</td>
+<td>10,10 + 233,75(0,577) = 145,06 ✔</td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><p><strong>Langkah (g)</strong> Semua titik runtuh tepat di garis τ = 10,10 + σ tan 30°, artinya hitungan konsisten.</p></div><div class="step"><p><strong>Langkah (h) — Prediksi untuk σ3 = 200 kPa:</strong> σ1 = 200(3) + 35 = <strong>635 kPa</strong> (Δσf = 435 kPa).</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>σ1 = 185; 335; 485 kPa. <strong>c ≈ 10,1 kPa, φ = 30°.</strong> Bidang runtuh 60° dari horizontal.</p><p>Tegangan di bidang runtuh: (83,75; 58,46), (158,75; 101,76), (233,75; 145,06) kPa. Prediksi σ3 = 200 → σ1 = 635 kPa.</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (23 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-uas-2c-uji-cu-dengan-tekanan-air-po"><h4>Soal UAS 2C — Uji CU dengan tekanan air pori: lingkaran total dan efektif</h4><div class="box soal"><p>Tiga sampel lempung NC diuji triaksial CU. Data saat runtuh:</p><p>Sampel 1: σ3 = 100 kPa, Δσf = 106 kPa, uf = 40 kPa</p><p>Sampel 2: σ3 = 200 kPa, Δσf = 204 kPa, uf = 85 kPa</p><p>Sampel 3: σ3 = 300 kPa, Δσf = 301 kPa, uf = 130 kPa</p><p>Tentukan parameter total (c, φ) dan efektif (c', φ'), dan gambarkan lingkarannya.</p></div><div class="steps" data-n="8"><div class="step"><div class="box bayi"><b class="bl">Bahasa bayi</b><p>Pada uji CU air tidak boleh keluar saat digeser, jadi air pori ikut menahan beban (uf). Tegangan yang benar-benar dipikul butir = tegangan total − uf.</p><p>Lingkaran <strong>efektif</strong> ukurannya sama persis dengan lingkaran total, hanya <strong>digeser ke kiri sejauh uf</strong>. (σ'1 − σ'3 = σ1 − σ3.)</p></div><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>Sampel</strong></th>
+<th><strong>σ3</strong></th>
+<th><strong>σ1 = σ3+Δσf</strong></th>
+<th><strong>uf</strong></th>
+<th><strong>σ'3 = σ3 − uf</strong></th>
+<th><strong>σ'1 = σ1 − uf</strong></th>
+<th><strong>R</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>100</td>
+<td>206</td>
+<td>40</td>
+<td>60</td>
+<td>166</td>
+<td>53,0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>200</td>
+<td>404</td>
+<td>85</td>
+<td>115</td>
+<td>319</td>
+<td>102,0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>300</td>
+<td>601</td>
+<td>130</td>
+<td>170</td>
+<td>471</td>
+<td>150,5</td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><p><strong>Parameter total</strong> (pakai p–q: p = (σ1+σ3)/2 = 153; 302; 450,5 dan q = 53; 102; 150,5). Regresi garis lurus memberi tan α = 0,328 dan a = 2,91 kPa:</p></div><div class="step"><p>φ = arcsin(0,328) = 19,1° ; c = 2,91 / cos 19,1° = 3,1 kPa</p></div><div class="step"><p><strong>Parameter efektif</strong> (p' = 113; 217; 320,5 dan q = 53; 102; 150,5): tan α = 0,470 dan a ≈ 0:</p></div><div class="step"><p>φ' = arcsin(0,470) = 28,0° ; c' ≈ 0 (wajar untuk lempung NC)</p></div><div class="step"><p>Cek sampel 2 dengan rumus c' = 0: sin φ' = (319 − 115)/(319 + 115) = 204/434 = 0,470 → φ' = 28,0° ✔</p></div><div class="step"><figure class="pic"><img src="img/g9.webp" alt="Gambar 9. Uji CU: lingkaran total (biru) dan efektif (merah). Garis efektif lebih curam (φ" loading="lazy"><figcaption>Gambar 9. Uji CU: lingkaran total (biru) dan efektif (merah). Garis efektif lebih curam (φ' > φ).</figcaption></figure></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>Total: c ≈ 3 kPa, φ ≈ 19°. Efektif: c' = 0, <strong>φ' ≈ 28°</strong>.</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (8 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-uas-2d-uji-uu-tiga-lingkaran-sama-b"><h4>Soal UAS 2D — Uji UU: tiga lingkaran sama besar</h4><div class="box soal"><p>Tiga sampel lempung jenuh diuji UU dengan σ3 = 70, 140, dan 210 kPa. Ketiganya runtuh pada Δσf = 96 kPa. Tentukan cu dan φu.</p></div><div class="steps" data-n="5"><div class="step"><p>σ1 = 166, 236, 306 kPa. Semua lingkaran punya R = 96/2 = 48 kPa. Garis singgung ketiganya <strong>mendatar</strong>, jadi:</p></div><div class="step"><p>cu = R = Δσf / 2 = 96/2 = 48 kPa ; φu = 0</p></div><div class="step"><figure class="pic"><img src="img/g10.webp" alt="Gambar 10. Uji UU: diameter semua lingkaran sama karena tanah jenuh tidak bisa mengalirkan" loading="lazy"><figcaption>Gambar 10. Uji UU: diameter semua lingkaran sama karena tanah jenuh tidak bisa mengalirkan air, jadi tambahan σ3 seluruhnya ditahan air pori.</figcaption></figure></div><div class="step"><p>Hubungan dengan uji UCS di praktikum: UCS = uji UU dengan σ3 = 0, sehingga cu = qu/2. Dengan cu = 48 kPa, qu = 96 kPa → konsistensi <strong>sedang</strong> (50–100 kPa).</p></div><div class="step"><div class="box tips"><b class="bl">Tips ujian Mohr</b><p>Skala sumbu σ dan τ harus sama.</p><p>σ1 = σ3 + Δσ (jangan lupa ditambah).</p><p>Kalau ada u: geser lingkaran ke kiri sebesar u.</p><p>Untuk 3 data, cara p–q paling cepat dan teliti: sin φ = tan α, c = a/cos φ.</p><p>Bidang runtuh θ = 45° + φ/2.</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (5 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<h3>A3. Piping dan Cara Mengalirkan Air Hujan Lewat Tanah Tanpa Longsor (Teori)</h3>
+<div class="box bayi"><b class="bl">Bahasa bayi</b><p><strong>Air hujan</strong> yang meresap ke lereng membuat tanah berat dan meningkatkan tekanan air pori u. Karena σ' = σ − u, kalau u naik maka σ' turun, dan kekuatan geser τ = c' + σ' tan φ' ikut turun. Lereng yang tadinya kuat bisa tiba-tiba longsor.</p><p><strong>Piping</strong> adalah ketika air yang mengalir keluar dari tanah cukup kencang untuk <strong>membawa butir tanah</strong> ikut keluar. Mula-mula keluar sedikit pasir halus, lama-lama terbentuk lorong (pipa) di dalam tanah yang makin panjang ke arah hulu. Akhirnya tanah di atasnya ambruk.</p><p>Jadi tujuan kita ada dua: (1) <strong>buang airnya</strong> supaya u turun, tetapi (2) <strong>tahan butir tanahnya</strong> supaya tidak ikut terbawa. Alat kuncinya adalah <strong>drainase + filter</strong>. Bayangkan saringan teh: air teh lewat, ampasnya tertahan.</p></div>
+<h4>1) Mengapa air hujan membuat lereng longsor?</h4>
+<ul>
+<li><p><strong>Tekanan air pori naik</strong> → σ' turun → kuat geser turun (efek paling besar).</p></li>
+<li><p><strong>Hilangnya suction (hisapan kapiler)</strong> pada tanah tak jenuh: saat kering, air kapiler "mengikat" butir (u negatif). Hujan menghapus ikatan ini.</p></li>
+<li><p><strong>Berat tanah bertambah</strong> karena pori terisi air (γ menjadi γsat), sehingga gaya pendorong bertambah.</p></li>
+<li><p><strong>Gaya rembesan</strong> (seepage force) j = i·γw searah aliran menyeret tanah ke luar lereng.</p></li>
+<li><p><strong>Erosi permukaan dan piping</strong> di kaki lereng membuat kaki lereng kehilangan dukungan.</p></li>
+</ul>
+<figure class="pic"><img src="img/g11.webp" alt="Gambar 11. Mekanisme piping di bawah bendung/tanggul: air keluar di hilir dengan gradien t" loading="lazy"><figcaption>Gambar 11. Mekanisme piping di bawah bendung/tanggul: air keluar di hilir dengan gradien tinggi dan menyeret butir tanah.</figcaption></figure>
+<h4>2) Rumus kunci piping</h4>
+<p>Gradien hidrolik i = Δh / L</p>
+<p>Gradien kritis icr = γ' / γw = (Gs − 1) / (1 + e) (biasanya ≈ 1)</p>
+<p>Faktor keamanan piping FS = icr / iexit (disyaratkan FS ≥ 3–4 untuk bendung; ≥ 1,5–2 untuk kasus umum)</p>
+<p>Saat i = icr, tegangan efektif di dekat permukaan keluarnya air menjadi nol (kondisi <strong>quick sand / boiling</strong>): tanah berperilaku seperti cairan.</p>
+<h4>3) Bagaimana mengalirkan air hujan lewat tanah tetapi tanah tidak longsor?</h4>
+<p>Prinsip umum: <strong>kurangi air yang masuk, keluarkan air yang sudah masuk secepat mungkin dengan jalur yang terkendali, dan cegah butir tanah ikut terbawa (filter).</strong> Rinciannya:</p>
+<div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>Kelompok</strong></th>
+<th><strong>Cara / bangunan</strong></th>
+<th><strong>Cara kerja</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Mengurangi air yang masuk</td>
+<td>Saluran di puncak lereng (intercept/crest drain)</td>
+<td>Menangkap limpasan dari atas sebelum masuk ke lereng</td>
+</tr>
+<tr>
+<td></td>
+<td>Saluran berm dan saluran tegak (cascade) dari beton/pasangan batu</td>
+<td>Membuang air permukaan dengan cepat ke bawah tanpa meresap</td>
+</tr>
+<tr>
+<td></td>
+<td>Penutup permukaan: rumput (vetiver), shotcrete, geomembran, menutup retakan</td>
+<td>Mengurangi infiltrasi dan erosi permukaan</td>
+</tr>
+<tr>
+<td>B. Mengeluarkan air dari dalam tanah</td>
+<td>Pipa drainase horizontal (horizontal drain / "suling-suling") berlubang dibungkus geotekstil</td>
+<td>Menurunkan garis freatik → u turun → σ' naik</td>
+</tr>
+<tr>
+<td></td>
+<td>Subdrain / french drain / trench drain berisi kerikil + pipa</td>
+<td>Menampung rembesan dan menyalurkannya keluar</td>
+</tr>
+<tr>
+<td></td>
+<td>Lubang sulingan (weep hole) pada dinding penahan</td>
+<td>Mencegah tekanan air menumpuk di belakang dinding</td>
+</tr>
+<tr>
+<td></td>
+<td>Drain kaki (toe drain) dan selimut drainase (drainage blanket)</td>
+<td>Air keluar di kaki lereng tanpa membawa butir</td>
+</tr>
+<tr>
+<td></td>
+<td>Sumur vertikal / sumur pelepas tekanan (relief well)</td>
+<td>Menurunkan tekanan air artesis di bawah lereng atau galian</td>
+</tr>
+<tr>
+<td>C. Menahan butir (anti-piping)</td>
+<td>Filter bergradasi (pasir → kerikil) memenuhi kriteria Terzaghi</td>
+<td>Pori filter cukup kecil untuk menahan butir tanah tetapi cukup besar untuk melewatkan air</td>
+</tr>
+<tr>
+<td></td>
+<td>Geotekstil non-woven sebagai pembungkus pipa</td>
+<td>Fungsi sama seperti filter, lebih praktis</td>
+</tr>
+<tr>
+<td></td>
+<td>Berm pemberat (counterweight) dari batu dengan filter di bawahnya</td>
+<td>Menambah berat di titik keluar air → menaikkan FS terhadap piping/heave</td>
+</tr>
+<tr>
+<td>D. Memperpanjang jalur rembesan</td>
+<td>Cut-off wall, sheet pile, lantai hulu kedap (blanket)</td>
+<td>Memperpanjang L → i = Δh/L turun → FS piping naik</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="pic"><img src="img/g12.webp" alt="Gambar 12. Lereng (a) tanpa drainase: garis freatik tinggi, kuat geser turun; (b) dengan d" loading="lazy"><figcaption>Gambar 12. Lereng (a) tanpa drainase: garis freatik tinggi, kuat geser turun; (b) dengan drainase horizontal, saluran puncak, dan drain kaki: garis freatik turun.</figcaption></figure>
+<figure class="pic"><img src="img/g13.webp" alt="Gambar 13. Potongan subdrain: air masuk dari samping, melewati geotekstil dan kerikil, mas" loading="lazy"><figcaption>Gambar 13. Potongan subdrain: air masuk dari samping, melewati geotekstil dan kerikil, masuk ke pipa berlubang, lalu dibuang keluar lereng. Butir tanah tertahan oleh geotekstil/filter.</figcaption></figure>
+<p><strong>Mengapa pipa saja tidak cukup?</strong> Kalau pipa berlubang dimasukkan langsung ke tanah tanpa filter, air yang mengalir ke lubang pipa akan membawa butir halus (gradien di sekitar lubang sangat besar). Lama-lama terjadi rongga di sekitar pipa, pipa tersumbat, dan bisa memicu piping. Karena itu pipa <strong>wajib dibungkus geotekstil dan/atau dikelilingi kerikil filter</strong>.</p>
+<h4>4) Kriteria filter (Terzaghi)</h4>
+<p>Syarat menahan butir (anti-piping): D15(filter) / D85(tanah) ≤ 4 – 5</p>
+<p>Syarat lolos air (permeabilitas): D15(filter) / D15(tanah) ≥ 4 – 5</p>
+<p>Syarat tambahan (US Navy): D50(filter)/D50(tanah) ≤ 25 ; ukuran lubang pipa &lt; D85(filter)</p>
+<article class="prob" id="p-soal-uas-3a-gradien-kritis-dan-fs-piping"><h4>Soal UAS 3A — Gradien kritis dan FS piping</h4><div class="box soal"><p>Air mengalir ke atas melalui lapisan pasir setebal 2 m di hilir sebuah bendung kecil. Kehilangan tinggi energi pada lapisan itu 1,5 m. Pasir: Gs = 2,65, e = 0,65. Hitung icr, iexit, dan FS terhadap piping. Apa yang harus dilakukan?</p></div><div class="steps" data-n="6"><div class="step"><p>icr = (Gs − 1)/(1 + e) = (2,65 − 1)/(1 + 0,65) = 1,65/1,65 = 1,00</p></div><div class="step"><p>iexit = Δh / L = 1,5 / 2 = 0,75</p></div><div class="step"><p>FS = icr / iexit = 1,00 / 0,75 = 1,33</p></div><div class="step"><p>FS = 1,33 &lt; 3, jadi <strong>tidak aman</strong>. Solusi: (1) tambah panjang jalur rembesan dengan sheet pile/cut-off sehingga Δh/L turun, (2) beri berm pemberat dengan filter di hilir, (3) pasang relief well/toe drain dengan filter.</p></div><div class="step"><p>Contoh: jika dipasang sheet pile sehingga L efektif menjadi 5 m, iexit = 1,5/5 = 0,30 → FS = 3,33 ✔.</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>icr = 1,00; iexit = 0,75; FS = 1,33 (tidak aman). Dengan L = 5 m: FS = 3,33 (aman).</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (6 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-uas-3b-lereng-tak-hingga-pengaruh-m"><h4>Soal UAS 3B — Lereng tak hingga: pengaruh muka air dan manfaat drainase</h4><div class="box soal"><p>Lereng panjang miring β = 25°. Bidang gelincir sejajar lereng pada kedalaman H = 4 m. Tanah: c' = 8 kPa, φ' = 32°, γ = 17,5 kN/m³ (di atas muka air), γsat = 19 kN/m³. Aliran rembesan sejajar lereng. Hitung FS bila (a) tanah kering/muka air di bawah bidang gelincir (m = 0), (b) setelah hujan lebat muka air sampai permukaan (m = 1), (c) dengan drainase horizontal muka air dijaga setinggi 0,3H di atas bidang gelincir (m = 0,3).</p></div><div class="steps" data-n="6"><div class="step"><p>Rumus umum lereng tak hingga dengan rembesan sejajar lereng (m = tinggi muka air di atas bidang gelincir dibagi H):</p></div><div class="step"><p>FS = [ c' + (γ(1−m)H + γ' mH) cos²β tan φ' ] / [ (γ(1−m)H + γsat mH) sin β cos β ]</p></div><div class="step"><p>Nilai bantu: cos 25° = 0,9063; cos²β = 0,8214; sin β cos β = 0,3830; tan 32° = 0,6249; γ' = 19 − 9,81 = 9,19 kN/m³.</p><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>Kasus</strong></th>
+<th><strong>Berat efektif (kPa)</strong></th>
+<th><strong>Berat total (kPa)</strong></th>
+<th><strong>σ' = W'cos²β</strong></th>
+<th><strong>τ = W sinβ cosβ</strong></th>
+<th><strong>FS</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a) m = 0</td>
+<td>70,00</td>
+<td>70,00</td>
+<td>57,50</td>
+<td>26,81</td>
+<td>1,64</td>
+</tr>
+<tr>
+<td>(c) m = 0,3 (drainase)</td>
+<td>60,03</td>
+<td>71,80</td>
+<td>49,31</td>
+<td>27,50</td>
+<td>1,41</td>
+</tr>
+<tr>
+<td>(b) m = 1 (hujan lebat)</td>
+<td>36,76</td>
+<td>76,00</td>
+<td>30,19</td>
+<td>29,11</td>
+<td>0,92</td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><p>Contoh hitungan kasus (b), m = 1: σ' = 9,19 × 4 × 0,8214 = 30,19 kPa; τ = 19 × 4 × 0,3830 = 29,11 kPa; FS = (8 + 30,19 × 0,6249)/29,11 = (8 + 18,87)/29,11 = <strong>0,92 &lt; 1 → LONGSOR</strong>.</p></div><div class="step"><figure class="pic"><img src="img/g14.webp" alt="Gambar 14. FS turun drastis ketika muka air naik. Drainase yang menjaga m ≈ 0,3 mengembali" loading="lazy"><figcaption>Gambar 14. FS turun drastis ketika muka air naik. Drainase yang menjaga m ≈ 0,3 mengembalikan FS ke ±1,41.</figcaption></figure></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>(a) FS = 1,64 (aman); (b) FS = 0,92 (longsor); (c) dengan drainase FS = 1,41 (aman, &gt; 1,3).</p><p>Kesimpulan: <strong>drainase adalah cara paling murah dan efektif menstabilkan lereng di musim hujan.</strong></p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (6 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-uas-3c-cek-bahan-filter-untuk-subdr"><h4>Soal UAS 3C — Cek bahan filter untuk subdrain</h4><div class="box soal"><p>Tanah lereng (lanau kepasiran): D15 = 0,02 mm, D50 = 0,10 mm, D85 = 0,25 mm. Calon filter: D15 = 0,5 mm, D50 = 1,5 mm, D85 = 3,0 mm. Apakah calon filter memenuhi syarat? Pipa berlubang dengan diameter lubang 5 mm, apakah cocok?</p></div><div class="steps" data-n="4"><div class="step"><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>Kriteria</strong></th>
+<th><strong>Hitungan</strong></th>
+<th><strong>Syarat</strong></th>
+<th><strong>Hasil</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menahan butir</td>
+<td>D15f/D85s = 0,5/0,25 = 2,0</td>
+<td>≤ 4–5</td>
+<td>✔ OK</td>
+</tr>
+<tr>
+<td>Lolos air</td>
+<td>D15f/D15s = 0,5/0,02 = 25</td>
+<td>≥ 4–5</td>
+<td>✔ OK</td>
+</tr>
+<tr>
+<td>Gradasi sejajar</td>
+<td>D50f/D50s = 1,5/0,10 = 15</td>
+<td>≤ 25</td>
+<td>✔ OK</td>
+</tr>
+<tr>
+<td>Lubang pipa</td>
+<td>5 mm vs D85f = 3,0 mm</td>
+<td>lubang &lt; D85f</td>
+<td>✘ Terlalu besar</td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><figure class="pic"><img src="img/g15.webp" alt="Gambar 15. Kurva gradasi tanah yang dilindungi dan calon filter." loading="lazy"><figcaption>Gambar 15. Kurva gradasi tanah yang dilindungi dan calon filter.</figcaption></figure></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>Bahan filter <strong>memenuhi</strong> syarat. Lubang pipa 5 mm <strong>terlalu besar</strong> (kerikil filter bisa masuk); gunakan lubang ≤ 3 mm, atau bungkus pipa dengan geotekstil.</p></div></div><div class="step"><div class="box tips"><b class="bl">Jawaban essay singkat (siap ditulis di lembar UAS)</b><p><strong>Pertanyaan:</strong> Bagaimana cara mengalirkan air hujan lewat tanah tetapi tanah tidak longsor?</p><p><strong>Jawaban:</strong> Air hujan yang meresap menaikkan tekanan air pori u sehingga tegangan efektif σ' = σ − u dan kuat geser τ = c' + σ' tan φ' turun, dan aliran keluar yang cepat dapat menyeret butir tanah (piping). Maka (1) air permukaan dicegat dengan saluran di puncak lereng, berm, dan saluran tegak, serta permukaan ditutup vegetasi/shotcrete agar infiltrasi berkurang; (2) air yang sudah masuk dikeluarkan dengan drainase bawah permukaan seperti pipa drainase horizontal, subdrain/french drain, weep hole, toe drain, atau sumur pelepas tekanan sehingga garis freatik turun dan σ' naik; (3) semua jalur keluar air dilengkapi <strong>filter</strong> (kerikil bergradasi memenuhi kriteria Terzaghi D15f/D85s ≤ 4–5 dan D15f/D15s ≥ 4–5, atau geotekstil) supaya air lewat tetapi butir tanah tertahan; (4) bila perlu jalur rembesan diperpanjang (cut-off/sheet pile) atau diberi berm pemberat di titik keluar air agar gradien keluar i &lt; icr/FS. Dengan demikian air terbuang secara terkendali, FS lereng naik, dan piping tidak terjadi.</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (4 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<h2 class="part">BAGIAN B — Soal Bab 1 (Sifat Tanah): 1.1 sampai 1.10</h2>
+<p>Semua soal Bab 1 memakai hubungan fase tanah. Hafalkan gambar di bawah ini, karena semua rumus datang dari sini.</p>
+<figure class="pic"><img src="img/g16.webp" alt="Gambar 16. Diagram fase tanah. Trik: anggap volume butir Vs = 1, maka volume pori = e dan " loading="lazy"><figcaption>Gambar 16. Diagram fase tanah. Trik: anggap volume butir Vs = 1, maka volume pori = e dan volume total = 1 + e.</figcaption></figure>
+<div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>Besaran</strong></th>
+<th><strong>Rumus</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Porositas</td>
+<td>n = e/(1+e)</td>
+</tr>
+<tr>
+<td>Derajat kejenuhan</td>
+<td>S = w·Gs/e (dari S·e = w·Gs)</td>
+</tr>
+<tr>
+<td>Berat volume kering</td>
+<td>γd = Gs·γw/(1+e) = γ/(1+w)</td>
+</tr>
+<tr>
+<td>Berat volume lembap</td>
+<td>γ = (1+w)·Gs·γw/(1+e)</td>
+</tr>
+<tr>
+<td>Berat volume jenuh</td>
+<td>γsat = (Gs+e)·γw/(1+e)</td>
+</tr>
+<tr>
+<td>Kerapatan relatif</td>
+<td>Dr = (emaks − e)/(emaks − emin)</td>
+</tr>
+</tbody>
+</table></div>
+<article class="prob" id="p-soal-1-1"><h4>Soal 1.1</h4><div class="box soal"><p>Tanah lembap: e = 0,65; w = 14%; Gs = 2,7. Tentukan (a) porositas, (b) derajat kejenuhan, (c) berat volume kering.</p></div><div class="steps" data-n="5"><div class="step"><div class="box bayi"><b class="bl">Bahasa bayi</b><p>e = 0,65 artinya: untuk setiap 1 bagian butir, ada 0,65 bagian ruang kosong (pori).</p></div></div><div class="step"><p>(a) n = e/(1+e) = 0,65/1,65 = 0,394 = 39,4%</p></div><div class="step"><p>(b) S = w·Gs/e = (0,14 × 2,7)/0,65 = 0,378/0,65 = 0,5815 = 58,2%</p></div><div class="step"><p>(c) γd = Gs·γw/(1+e) = (2,7 × 9,81)/1,65 = 26,487/1,65 = 16,05 kN/m³</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>n = 0,394; S = 58,2%; γd = 16,05 kN/m³</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (5 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-1-2"><h4>Soal 1.2</h4><div class="box soal"><p>Untuk tanah Soal 1.1: (a) γsat? (b) berapa air (kN/m³) yang harus ditambahkan agar jenuh penuh? (c) γ lembap bila S = 70%?</p></div><div class="steps" data-n="6"><div class="step"><p>(a) γsat = (Gs + e)γw/(1+e) = (2,7 + 0,65)(9,81)/1,65 = 32,864/1,65 = 19,92 kN/m³</p></div><div class="step"><p>(b) Berat volume sekarang: γ = γd(1+w) = 16,05 × 1,14 = 18,30 kN/m³. Air yang perlu ditambah per m³ tanah:</p></div><div class="step"><p>Δγ = γsat − γ = 19,92 − 18,30 = 1,62 kN/m³</p></div><div class="step"><p>(Cek: pori yang masih kosong = (1 − S)·e/(1+e) = 0,4185 × 0,394 = 0,165 m³ per m³ tanah → beratnya 0,165 × 9,81 = 1,62 kN ✔)</p></div><div class="step"><p>(c) w = S·e/Gs = 0,70 × 0,65 / 2,7 = 0,1685 → γ = γd(1+w) = 16,05 × 1,1685 = 18,76 kN/m³</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>γsat = 19,92 kN/m³; air ditambah = 1,62 kN/m³; γ (S=70%) = 18,76 kN/m³</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (6 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-1-3"><h4>Soal 1.3</h4><div class="box soal"><p>γ lembap = 18,79 kN/m³; w = 12%; Gs = 2,65. Hitung (a) e, (b) n, (c) S, (d) γd.</p></div><div class="steps" data-n="6"><div class="step"><p>Kerjakan γd dulu karena paling mudah:</p></div><div class="step"><p>(d) γd = γ/(1+w) = 18,79/1,12 = 16,78 kN/m³</p></div><div class="step"><p>(a) γd = Gs·γw/(1+e) → e = Gs·γw/γd − 1 = (2,65 × 9,81)/16,78 − 1 = 25,997/16,78 − 1 = 0,550</p></div><div class="step"><p>(b) n = 0,550/1,550 = 0,355</p></div><div class="step"><p>(c) S = w·Gs/e = 0,12 × 2,65/0,550 = 0,318/0,550 = 0,579 = 57,9%</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>e = 0,550; n = 0,355; S = 57,9%; γd = 16,78 kN/m³</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (6 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-1-4"><h4>Soal 1.4</h4><div class="box soal"><p>Tanah jenuh: w = 36%; γd = 13,43 kN/m³. Tentukan (a) e, (b) n, (c) Gs, (d) γsat.</p></div><div class="steps" data-n="6"><div class="step"><div class="box bayi"><b class="bl">Bahasa bayi</b><p>Jenuh berarti S = 1, sehingga e = w·Gs. Kita punya dua persamaan dan dua yang dicari (e dan Gs).</p></div></div><div class="step"><p>e = w·Gs dan γd = Gs·γw/(1 + w·Gs)</p></div><div class="step"><p>13,43(1 + 0,36Gs) = 9,81Gs → 13,43 = 9,81Gs − 4,835Gs = 4,975Gs → Gs = 2,70</p></div><div class="step"><p>(a) e = 0,36 × 2,70 = 0,972 (b) n = 0,972/1,972 = 0,493</p></div><div class="step"><p>(d) γsat = γd(1 + w) = 13,43 × 1,36 = 18,26 kN/m³</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>e = 0,972; n = 0,493; Gs = 2,70; γsat = 18,26 kN/m³</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (6 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-1-5"><h4>Soal 1.5</h4><div class="box soal"><p>Pasir: emaks = 0,91; emin = 0,48; Gs = 2,67. Berapa γd dan γ lembap jika dipadatkan pada w = 10% hingga Dr = 65%?</p></div><div class="steps" data-n="3"><div class="step"><p>Dr = (emaks − e)/(emaks − emin) → e = emaks − Dr(emaks − emin) = 0,91 − 0,65(0,43) = 0,631</p></div><div class="step"><p>γd = 2,67 × 9,81/1,631 = 16,06 kN/m³ ; γ = 16,06 × 1,10 = 17,67 kN/m³</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>γd = 16,06 kN/m³; γ = 17,67 kN/m³</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (3 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-1-6-klasifikasi-aashto-dan-indeks-k"><h4>Soal 1.6 — Klasifikasi AASHTO dan Indeks Kelompok (GI)</h4><div class="box soal"><p>Data saringan dan batas Atterberg tanah A–F (lihat tabel). Klasifikasikan menurut AASHTO dan hitung GI.</p></div><div class="steps" data-n="6"><div class="step"><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>No. saringan</strong></th>
+<th><strong>A</strong></th>
+<th><strong>B</strong></th>
+<th><strong>C</strong></th>
+<th><strong>D</strong></th>
+<th><strong>E</strong></th>
+<th><strong>F</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>92</td>
+<td>100</td>
+<td>100</td>
+<td>95</td>
+<td>100</td>
+<td>100</td>
+</tr>
+<tr>
+<td>10</td>
+<td>48</td>
+<td>60</td>
+<td>98</td>
+<td>90</td>
+<td>91</td>
+<td>82</td>
+</tr>
+<tr>
+<td>40</td>
+<td>28</td>
+<td>41</td>
+<td>82</td>
+<td>79</td>
+<td>80</td>
+<td>74</td>
+</tr>
+<tr>
+<td>200</td>
+<td>13</td>
+<td>33</td>
+<td>72</td>
+<td>64</td>
+<td>30</td>
+<td>55</td>
+</tr>
+<tr>
+<td>LL</td>
+<td>31</td>
+<td>38</td>
+<td>56</td>
+<td>35</td>
+<td>43</td>
+<td>35</td>
+</tr>
+<tr>
+<td>PL</td>
+<td>26</td>
+<td>25</td>
+<td>31</td>
+<td>26</td>
+<td>29</td>
+<td>21</td>
+</tr>
+<tr>
+<td>PI = LL − PL</td>
+<td>5</td>
+<td>13</td>
+<td>25</td>
+<td>9</td>
+<td>14</td>
+<td>14</td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><figure class="pic"><img src="img/g17.webp" alt="Gambar 17. Kurva gradasi tanah A–F." loading="lazy"><figcaption>Gambar 17. Kurva gradasi tanah A–F.</figcaption></figure></div><div class="step"><p><strong>Langkah AASHTO (urut dari kiri ke kanan pada tabel AASHTO):</strong></p><ul>
+<li><p>1. Lihat % lolos No. 200: ≤ 35% → bahan granular (A-1, A-3, A-2); &gt; 35% → lanau-lempung (A-4 s/d A-7).</p></li>
+<li><p>2. Untuk granular: cek A-1-a (No.10 ≤ 50, No.40 ≤ 30, No.200 ≤ 15, PI ≤ 6), A-1-b, A-3, lalu A-2-4/5/6/7 berdasarkan LL (≤ 40 atau ≥ 41) dan PI (≤ 10 atau ≥ 11).</p></li>
+<li><p>3. Untuk lanau-lempung: A-4 (LL ≤ 40, PI ≤ 10), A-5 (LL ≥ 41, PI ≤ 10), A-6 (LL ≤ 40, PI ≥ 11), A-7 (LL ≥ 41, PI ≥ 11); A-7-5 bila PI ≤ LL − 30, A-7-6 bila PI &gt; LL − 30.</p></li>
+</ul></div><div class="step"><p>GI = (F200 − 35)[0,2 + 0,005(LL − 40)] + 0,01(F200 − 15)(PI − 10)</p></div><div class="step"><p>Untuk A-2-6 dan A-2-7 hanya dipakai suku kedua: GI = 0,01(F200 − 15)(PI − 10). GI negatif dianggap 0, lalu dibulatkan ke bilangan bulat terdekat. A-1, A-3, A-2-4, A-2-5 → GI = 0.</p><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>Tanah</strong></th>
+<th><strong>F200</strong></th>
+<th><strong>LL / PI</strong></th>
+<th><strong>Pemeriksaan</strong></th>
+<th><strong>Hitungan GI</strong></th>
+<th><strong>Hasil</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>13</td>
+<td>31 / 5</td>
+<td>≤35; No.10=48≤50, No.40=28≤30, No.200=13≤15, PI=5≤6</td>
+<td>—</td>
+<td><strong>A-1-a (0)</strong></td>
+</tr>
+<tr>
+<td>B</td>
+<td>33</td>
+<td>38 / 13</td>
+<td>≤35; LL≤40, PI≥11 → A-2-6</td>
+<td>0,01(33−15)(13−10) = 0,54</td>
+<td><strong>A-2-6 (1)</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td>72</td>
+<td>56 / 25</td>
+<td>&gt;35; LL≥41, PI≥11 → A-7; LL−30 = 26 ≥ 25</td>
+<td>37(0,2+0,08) + 0,01(57)(15) = 10,36 + 8,55 = 18,9</td>
+<td><strong>A-7-5 (19)</strong></td>
+</tr>
+<tr>
+<td>D</td>
+<td>64</td>
+<td>35 / 9</td>
+<td>&gt;35; LL≤40, PI≤10 → A-4</td>
+<td>29(0,2−0,025) + 0,01(49)(−1) = 5,08 − 0,49 = 4,6</td>
+<td><strong>A-4 (5)</strong></td>
+</tr>
+<tr>
+<td>E</td>
+<td>30</td>
+<td>43 / 14</td>
+<td>≤35; LL≥41, PI≥11 → A-2-7</td>
+<td>0,01(30−15)(14−10) = 0,6</td>
+<td><strong>A-2-7 (1)</strong></td>
+</tr>
+<tr>
+<td>F</td>
+<td>55</td>
+<td>35 / 14</td>
+<td>&gt;35; LL≤40, PI≥11 → A-6</td>
+<td>20(0,175) + 0,01(40)(4) = 3,5 + 1,6 = 5,1</td>
+<td><strong>A-6 (5)</strong></td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>A: A-1-a(0); B: A-2-6(1); C: A-7-5(19); D: A-4(5); E: A-2-7(1); F: A-6(5)</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (6 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-1-7-klasifikasi-uscs"><h4>Soal 1.7 — Klasifikasi USCS</h4><div class="box soal"><p>Klasifikasikan tanah Soal 1.6 menurut USCS, beri simbol dan nama kelompok.</p></div><div class="steps" data-n="4"><div class="step"><p><strong>Langkah USCS:</strong></p><ul>
+<li><p>1. F200 &lt; 50% → butir kasar. Kerikil (G) bila lebih dari separuh fraksi kasar tertahan No.4; jika tidak, pasir (S).</p></li>
+<li><p>2. Butir kasar dengan F200 &gt; 12% → simbol kedua dari sifat butir halus: M (di bawah garis A atau PI &lt; 4) atau C (di atas garis A dan PI &gt; 7).</p></li>
+<li><p>3. F200 ≥ 50% → butir halus: LL &lt; 50 → huruf L; LL ≥ 50 → huruf H. Di atas garis A → C (lempung), di bawah → M (lanau).</p></li>
+<li><p>4. Garis A: PI = 0,73(LL − 20).</p></li>
+</ul><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>Tanah</strong></th>
+<th><strong>F200</strong></th>
+<th><strong>Kerikil / Pasir (%)</strong></th>
+<th><strong>PI garis A</strong></th>
+<th><strong>PI aktual → posisi</strong></th>
+<th><strong>Simbol</strong></th>
+<th><strong>Nama kelompok</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>13</td>
+<td>8 / 79</td>
+<td>0,73(11)=8,0</td>
+<td>5 → bawah garis A → M</td>
+<td><strong>SM</strong></td>
+<td>Pasir kelanauan (silty sand)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>33</td>
+<td>0 / 67</td>
+<td>0,73(18)=13,1</td>
+<td>13 → tepat sedikit di bawah → M</td>
+<td><strong>SM</strong></td>
+<td>Pasir kelanauan (batas SM/SC)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>72</td>
+<td>0 / 28</td>
+<td>0,73(36)=26,3</td>
+<td>25 → bawah; LL=56 ≥ 50</td>
+<td><strong>MH</strong></td>
+<td>Lanau elastis dengan pasir</td>
+</tr>
+<tr>
+<td>D</td>
+<td>64</td>
+<td>5 / 31</td>
+<td>0,73(15)=11,0</td>
+<td>9 → bawah; LL&lt;50</td>
+<td><strong>ML</strong></td>
+<td>Lanau kepasiran (sandy silt)</td>
+</tr>
+<tr>
+<td>E</td>
+<td>30</td>
+<td>0 / 70</td>
+<td>0,73(23)=16,8</td>
+<td>14 → bawah → M</td>
+<td><strong>SM</strong></td>
+<td>Pasir kelanauan</td>
+</tr>
+<tr>
+<td>F</td>
+<td>55</td>
+<td>0 / 45</td>
+<td>0,73(15)=11,0</td>
+<td>14 → atas; LL&lt;50</td>
+<td><strong>CL</strong></td>
+<td>Lempung kepasiran (sandy lean clay)</td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><p>Nama kelompok butir halus: bila tertahan No.200 15–29% → "… dengan pasir"; ≥ 30% → "pasir…/kepasiran" (sandy). C: tertahan 28% → "dengan pasir". D dan F: tertahan 36% dan 45% → "sandy".</p></div><div class="step"><figure class="pic"><img src="img/g18.webp" alt="Gambar 18. Posisi tanah A–F pada bagan plastisitas." loading="lazy"><figcaption>Gambar 18. Posisi tanah A–F pada bagan plastisitas.</figcaption></figure></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>A: SM; B: SM (batas SC); C: MH; D: ML; E: SM; F: CL</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (4 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-1-8"><h4>Soal 1.8</h4><div class="box soal"><p>Pasir pada e = 0,6 memiliki k = 0,14 cm/s. Pakai Pers. (1.32) untuk memperkirakan k pada e = 0,8.</p></div><div class="steps" data-n="6"><div class="step"><p>Persamaan (1.32) (Das, untuk pasir, bentuk Kozeny–Carman): <strong>k = C·e³/(1+e)</strong>, sehingga perbandingannya:</p></div><div class="step"><p>k₂/k₁ = [e₂³/(1+e₂)] / [e₁³/(1+e₁)]</p></div><div class="step"><p>e₁ = 0,6: 0,216/1,6 = 0,1350 ; e₂ = 0,8: 0,512/1,8 = 0,2844</p></div><div class="step"><p>k₂ = 0,14 × 0,2844/0,1350 = 0,295 cm/s</p></div><div class="step"><figure class="pic"><img src="img/g19.webp" alt="Gambar 19. Perubahan k terhadap angka pori untuk pasir (Soal 1.8) dan lempung (Soal 1.10)." loading="lazy"><figcaption>Gambar 19. Perubahan k terhadap angka pori untuk pasir (Soal 1.8) dan lempung (Soal 1.10).</figcaption></figure></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>k (e = 0,8) ≈ 0,295 cm/s</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (6 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-1-9"><h4>Soal 1.9</h4><div class="box soal"><p>Pasir: D10 = 0,08 mm; D60 = 0,37 mm; e = 0,6. Hitung k dengan (a) Pers. (1.33), (b) Pers. (1.35).</p></div><div class="steps" data-n="6"><div class="step"><p>Bentuk persamaan yang dipakai (Das, Principles of Foundation Engineering):</p><ul>
+<li><p>Pers. (1.33), Chapuis (2004): <strong>k (cm/s) = 2,4622 [D10² · e³/(1+e)]^0,7825</strong>, D10 dalam mm.</p></li>
+<li><p>Pers. (1.35), Amer &amp; Awad (1974): <strong>k (cm/s) = 3,5×10⁻⁴ · [e³/(1+e)] · Cu^0,6 · D10^2,32 · (ρw/η)</strong>, D10 dalam mm. Pada 20 °C, ρw/η ≈ 1/(1,005×10⁻⁵) ≈ 0,995×10⁵ (ρw dalam g/cm³, η dalam g·s/cm²).</p></li>
+</ul></div><div class="step"><p>Cu = D60/D10 = 0,37/0,08 = 4,625 ; e³/(1+e) = 0,216/1,6 = 0,135</p></div><div class="step"><p>(a) D10²·e³/(1+e) = 0,0064 × 0,135 = 8,64×10⁻⁴ → (8,64×10⁻⁴)^0,7825 = 4,007×10⁻³ → k = 2,4622 × 4,007×10⁻³ = 0,0099 cm/s</p></div><div class="step"><p>(b) Cu^0,6 = 2,506 ; D10^2,32 = 0,08^2,32 = 2,852×10⁻³</p></div><div class="step"><p>k = 3,5×10⁻⁴ × 0,135 × 2,506 × 2,852×10⁻³ × 0,995×10⁵ = 0,034 cm/s</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>(a) k ≈ 0,0099 cm/s ≈ 1,0×10⁻² cm/s; (b) k ≈ 0,034 cm/s</p><p>Catatan: hasil rumus empiris bisa berbeda beberapa kali lipat; itu wajar. Jika dosen memakai nilai ρw/η lain, angka (b) akan menyesuaikan.</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (6 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-1-10"><h4>Soal 1.10</h4><div class="box soal"><p>Lempung NC: k = 5,4×10⁻⁶ cm/s pada e = 0,92. Berapa k pada e = 0,72? Pakai Pers. (1.36) dengan n = 5,1.</p></div><div class="steps" data-n="5"><div class="step"><p>Pers. (1.36) (Samarasinghe dkk., untuk lempung NC): <strong>k = C₃ · eⁿ/(1+e)</strong>.</p></div><div class="step"><p>k₂ = k₁ · [e₂ⁿ/(1+e₂)] / [e₁ⁿ/(1+e₁)] = 5,4×10⁻⁶ × (0,72^5,1/1,72)/(0,92^5,1/1,92)</p></div><div class="step"><p>0,72^5,1 = 0,1872 → /1,72 = 0,1088 ; 0,92^5,1 = 0,6535 → /1,92 = 0,3404</p></div><div class="step"><p>k₂ = 5,4×10⁻⁶ × 0,1088/0,3404 = 1,73×10⁻⁶ cm/s</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>k (e = 0,72) ≈ 1,73×10⁻⁶ cm/s</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (5 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<h2 class="part">BAGIAN C — Soal Bab 14 (Perbaikan Tanah): 14.1 sampai 14.10</h2>
+<article class="prob" id="p-soal-14-1"><h4>Soal 14.1</h4><div class="box soal"><p>Pasir: γd maks = 18,08 kN/m³; γd min = 14,46 kN/m³; γd lapangan hasil pemadatan = 16,35 kN/m³. Perkirakan (a) kepadatan relatif (relative compaction, RC) dan (b) kerapatan relatif Dr di lapangan.</p></div><div class="steps" data-n="6"><div class="step"><div class="box bayi"><b class="bl">Bahasa bayi</b><p>RC membandingkan hasil di lapangan dengan yang terpadat di lab (Proktor). Dr membandingkan posisi tanah di antara kondisi paling lepas dan paling padat.</p></div></div><div class="step"><p>(a) RC = γd lapangan / γd maks = 16,35/18,08 = 0,904 = 90,4%</p></div><div class="step"><p>(b) Dr = [(γd − γd min)/(γd maks − γd min)] × (γd maks/γd)</p></div><div class="step"><p>Dr = [(16,35 − 14,46)/(18,08 − 14,46)] × (18,08/16,35) = (1,89/3,62) × 1,1058 = 0,5221 × 1,1058 = 0,577 = 57,7%</p></div><div class="step"><figure class="pic"><img src="img/g20.webp" alt="Gambar 20. Posisi γd lapangan di antara kondisi paling lepas dan paling padat." loading="lazy"><figcaption>Gambar 20. Posisi γd lapangan di antara kondisi paling lepas dan paling padat.</figcaption></figure></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>RC ≈ 90,4%; Dr ≈ 57,7% (agak padat / medium dense)</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (6 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-14-2"><h4>Soal 14.2</h4><div class="box soal"><p>Lempung kelanauan PL = 18. Perkirakan w optimum dan γd maks untuk (a) Proktor standar, (b) Proktor modifikasi. Gunakan Pers. (14.6) dan (14.7).</p></div><div class="steps" data-n="10"><div class="step"><p>Bentuk persamaan (Gurtug &amp; Sridharan 2004, dikutip Das):</p></div><div class="step"><p>(14.6) w_opt (%) = [1,95 − 0,38 log(CE)] · PL</p></div><div class="step"><p>(14.7) γd maks (kN/m³) = 22,68 · e^(−0,0183 · w_opt(%))</p></div><div class="step"><p>CE = energi pemadatan: Proktor standar = 600 kN·m/m³; modifikasi = 2700 kN·m/m³.</p></div><div class="step"><p>(a) log 600 = 2,778 → w_opt = (1,95 − 1,056)(18) = 0,894 × 18 = 16,1%</p></div><div class="step"><p>γd maks = 22,68 · e^(−0,0183 × 16,1) = 22,68 × 0,745 = 16,89 kN/m³</p></div><div class="step"><p>(b) log 2700 = 3,431 → w_opt = (1,95 − 1,304)(18) = 0,646 × 18 = 11,6%</p></div><div class="step"><p>γd maks = 22,68 · e^(−0,0183 × 11,63) = 22,68 × 0,808 = 18,33 kN/m³</p></div><div class="step"><figure class="pic"><img src="img/g21.webp" alt="Gambar 21. Sketsa kurva pemadatan: energi lebih besar menggeser puncak ke kiri-atas." loading="lazy"><figcaption>Gambar 21. Sketsa kurva pemadatan: energi lebih besar menggeser puncak ke kiri-atas.</figcaption></figure></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>Standar: w_opt ≈ 16,1%, γd maks ≈ 16,89 kN/m³. Modifikasi: w_opt ≈ 11,6%, γd maks ≈ 18,33 kN/m³.</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (10 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-14-3"><h4>Soal 14.3</h4><div class="box soal"><p>Tanah asal: γ = 17,8 kN/m³, w = 14%, Gs = 2,7. Dipadatkan di lokasi sampai γd = 18,4 kN/m³ (w tetap 14%). Berapa m³ tanah galian untuk membuat 20.000 m³ timbunan?</p></div><div class="steps" data-n="5"><div class="step"><div class="box bayi"><b class="bl">Bahasa bayi</b><p>Kuncinya: <strong>berat butir tanah (padat) tidak berubah</strong> saat dipindah, hanya volumenya yang berubah karena pori dipadatkan.</p></div></div><div class="step"><p>γd asal = γ/(1+w) = 17,8/1,14 = 15,61 kN/m³</p></div><div class="step"><p>Berat butir yang dibutuhkan = 18,4 × 20.000 = 368.000 kN</p></div><div class="step"><p>Volume galian = 368.000 / 15,61 = 23.569 m³</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>≈ 23.570 m³ tanah galian</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (5 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-14-4"><h4>Soal 14.4</h4><div class="box soal"><p>Timbunan 10.000 m³ dengan e = 0,65. Empat borrow pit: A (e = 0,8; $6/m³), B (1,1; $5), C (0,95; $8), D (0,75; $10). Pilih yang termurah.</p></div><div class="steps" data-n="4"><div class="step"><p>Volume butir Vs = 10.000/(1 + 0,65) = 6.060,6 m³ (sama untuk semua pit)</p></div><div class="step"><p>Volume galian = Vs (1 + e_pit)</p><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>Pit</strong></th>
+<th><strong>e</strong></th>
+<th><strong>Volume galian (m³)</strong></th>
+<th><strong>Biaya/m³</strong></th>
+<th><strong>Total biaya</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0,80</td>
+<td>6.060,6 × 1,80 = 10.909</td>
+<td>$6</td>
+<td>$65.455</td>
+</tr>
+<tr>
+<td>B</td>
+<td>1,10</td>
+<td>6.060,6 × 2,10 = 12.727</td>
+<td>$5</td>
+<td><strong>$63.636</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td>0,95</td>
+<td>6.060,6 × 1,95 = 11.818</td>
+<td>$8</td>
+<td>$94.545</td>
+</tr>
+<tr>
+<td>D</td>
+<td>0,75</td>
+<td>6.060,6 × 1,75 = 10.606</td>
+<td>$10</td>
+<td>$106.061</td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><figure class="pic"><img src="img/g22.webp" alt="Gambar 22. Perbandingan total biaya." loading="lazy"><figcaption>Gambar 22. Perbandingan total biaya.</figcaption></figure></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>Pilih <strong>pit B</strong> (total ≈ $63.636).</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (4 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-14-5-dan-14-6-suitability-number-sn"><h4>Soal 14.5 dan 14.6 — Suitability number (SN) urugan vibroflotasi</h4><div class="box soal"><p>14.5: D50 = 2 mm, D20 = 0,7 mm, D10 = 0,65 mm. 14.6: D50 = 1,8 mm, D20 = 0,72 mm, D10 = 0,25 mm. Hitung SN dan nilai kualitas bahannya.</p></div><div class="steps" data-n="4"><div class="step"><p>SN = 1,7 √( 3/D50² + 1/D20² + 1/D10² ) (Brown, 1977; D dalam mm)</p></div><div class="step"><p>14.5: 3/4 + 1/0,49 + 1/0,4225 = 0,750 + 2,041 + 2,367 = 5,158 → SN = 1,7√5,158 = 1,7 × 2,271 = 3,86</p></div><div class="step"><p>14.6: 3/3,24 + 1/0,5184 + 1/0,0625 = 0,926 + 1,929 + 16,000 = 18,855 → SN = 1,7 × 4,342 = 7,38</p><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>SN</strong></th>
+<th><strong>0–10</strong></th>
+<th><strong>10–20</strong></th>
+<th><strong>20–30</strong></th>
+<th><strong>30–50</strong></th>
+<th><strong>&gt; 50</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Penilaian</td>
+<td>Sangat baik (excellent)</td>
+<td>Baik</td>
+<td>Cukup (fair)</td>
+<td>Buruk</td>
+<td>Tidak cocok</td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>14.5: SN = 3,86 → sangat baik. 14.6: SN = 7,38 → sangat baik (tetapi lebih jelek daripada 14.5 karena D10 lebih kecil).</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (4 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-14-7-pra-pembebanan-precompression"><h4>Soal 14.7 — Pra-pembebanan (precompression)</h4><div class="box soal"><p>Lempung NC tebal Hc = 8 m, drainase atas &amp; bawah. Δσ'p = 75 kN/m²; σ'0 rata-rata = 110 kN/m²; Cc = 0,27; e0 = 1,02; Cv = 0,52 m²/bulan. Tentukan (a) penurunan konsolidasi primer akibat beban permanen, (b) waktu untuk 80% penurunan di bawah beban permanen saja, (c) surcharge sementara Δσ'f agar seluruh penurunan primer selesai dalam 12 bulan.</p></div><div class="steps" data-n="12"><div class="step"><figure class="pic"><img src="img/g23.webp" alt="Gambar 23. Skema pra-pembebanan: timbunan permanen ditambah surcharge sementara, lalu surc" loading="lazy"><figcaption>Gambar 23. Skema pra-pembebanan: timbunan permanen ditambah surcharge sementara, lalu surcharge dibongkar.</figcaption></figure></div><div class="step"><div class="box bayi"><b class="bl">Bahasa bayi</b><p>Lempung butuh waktu lama untuk "memeras" air keluar. Supaya penurunan selesai lebih cepat, kita beri beban ekstra (surcharge) sementara. Begitu penurunan sudah sama dengan penurunan akhir yang akan terjadi akibat beban permanen saja, surcharge dibongkar.</p></div></div><div class="step"><p>(a) Sc = Cc·Hc/(1+e0) · log[(σ'0 + Δσ'p)/σ'0] = (0,27 × 8/2,02) · log(185/110) = 1,069 × 0,2258 = 0,241 m</p></div><div class="step"><p>(b) Untuk U = 80% (&gt; 60%): Tv = 1,781 − 0,933 log(100 − 80) = 1,781 − 0,933(1,301) = 0,567. Hdr = 8/2 = 4 m.</p></div><div class="step"><p>t = Tv·Hdr²/Cv = 0,567 × 16/0,52 = 17,45 bulan</p></div><div class="step"><p>(c) Pada t = 12 bulan: Tv = Cv·t/Hdr² = 0,52 × 12/16 = 0,39. Das memakai derajat konsolidasi <strong>di bidang tengah lapisan</strong> (titik paling lambat, konservatif). Dari solusi Terzaghi (atau grafik Das Gambar 14.18), U(tengah) pada Tv = 0,39 ≈ <strong>0,514</strong>. (U rata-rata pada Tv = 0,39 adalah 0,69, tetapi tidak dipakai di sini.)</p></div><div class="step"><p>U = log(1 + Δσ'p/σ'0) / log[1 + (Δσ'p/σ'0)(1 + Δσ'f/Δσ'p)]</p></div><div class="step"><p>0,514 = log(1,682) / log[1 + 0,682(1 + r)] → log[1 + 0,682(1+r)] = 0,2258/0,514 = 0,4396</p></div><div class="step"><p>1 + 0,682(1 + r) = 10^0,4396 = 2,751 → 1 + r = 2,568 → r = Δσ'f/Δσ'p = 1,568</p></div><div class="step"><p>Δσ'f = 1,568 × 75 = 117,6 kN/m²</p></div><div class="step"><figure class="pic"><img src="img/g24.webp" alt="Gambar 24. Hubungan U–Tv: rata-rata vs di bidang tengah lapisan." loading="lazy"><figcaption>Gambar 24. Hubungan U–Tv: rata-rata vs di bidang tengah lapisan.</figcaption></figure></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>(a) Sc ≈ 0,241 m (241 mm); (b) t80 ≈ 17,5 bulan; (c) Δσ'f ≈ 118 kN/m² (bila dipakai U rata-rata 0,69 hasilnya jauh lebih kecil, sekitar 49 kN/m²; pakai cara Das/bidang tengah).</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (12 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-14-8"><h4>Soal 14.8</h4><div class="box soal"><p>Ulangi 14.7 dengan Δσ'p = 57,5 kN/m²; σ'0 = 71,88 kN/m²; Hc = 4,57 m; Cc = 0,3; e0 = 1,0; Cv = 9,68×10⁻² cm²/menit.</p></div><div class="steps" data-n="7"><div class="step"><p>Ubah satuan Cv dulu: 9,68×10⁻² cm²/menit × 60 × 24 × 30 = 4.181,8 cm²/bulan = <strong>0,418 m²/bulan</strong>. Hdr = 4,57/2 = 2,285 m.</p></div><div class="step"><p>(a) Sc = (0,3 × 4,57/2,0) · log(129,38/71,88) = 0,6855 × 0,2553 = 0,175 m</p></div><div class="step"><p>(b) t80 = 0,567 × 2,285²/0,418 = 0,567 × 5,221/0,418 = 7,08 bulan</p></div><div class="step"><p>(c) Tv(12 bulan) = 0,418 × 12/5,221 = 0,961 → U(tengah) ≈ 0,881.</p></div><div class="step"><p>log[1 + 0,800(1 + r)] = log(1,800)/0,881 = 0,2553/0,881 = 0,2898 → 1 + 0,8(1+r) = 1,949 → r = 0,186</p></div><div class="step"><p>Δσ'f = 0,186 × 57,5 = 10,7 kN/m²</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>(a) Sc ≈ 0,175 m; (b) t80 ≈ 7,1 bulan; (c) Δσ'f ≈ 11 kN/m² (kecil, karena 80% sudah tercapai sebelum 12 bulan).</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (7 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-14-9-drainase-vertikal-pasir-sand-d"><h4>Soal 14.9 — Drainase vertikal pasir (sand drain) dengan efek smear</h4><div class="box soal"><p>rw = 0,2 m; rs = 0,3 m; de = 5 m; Cv = Cvr = 0,3 m²/bulan; kh/ks = 2; H = 6 m. Tentukan (a) derajat konsolidasi akibat drain saja setelah 6 bulan, (b) derajat konsolidasi gabungan (vertikal drainase atas-bawah + radial) setelah 6 bulan. Surcharge diberikan seketika.</p></div><div class="steps" data-n="8"><div class="step"><figure class="pic"><img src="img/g25.webp" alt="Gambar 25. Denah dan potongan sand drain. Air bergerak horizontal ke drain (jaraknya pende" loading="lazy"><figcaption>Gambar 25. Denah dan potongan sand drain. Air bergerak horizontal ke drain (jaraknya pendek) dan vertikal ke lapisan pasir.</figcaption></figure></div><div class="step"><p>n = de/(2rw) = 5/0,4 = 12,5 ; S = rs/rw = 0,3/0,2 = 1,5</p></div><div class="step"><p>m = n²/(n²−S²)·ln(n/S) − 3/4 + S²/(4n²) + (kh/ks)·[(n²−S²)/n²]·ln S</p></div><div class="step"><p>m = (156,25/154,0)(2,1203) − 0,75 + 0,0036 + 2(0,9856)(0,4055) = 2,1513 − 0,75 + 0,0036 + 0,7993 = 2,204</p></div><div class="step"><p>(a) Tr = Cvr·t/de² = 0,3 × 6/25 = 0,072 ; Ur = 1 − exp(−8Tr/m) = 1 − exp(−0,2613) = 0,230 = 23,0%</p></div><div class="step"><p>(b) Tv = Cv·t/Hdr² = 0,3 × 6/3² = 0,20 ; Uv = √(4Tv/π) = √0,2546 = 0,504</p></div><div class="step"><p>Uv,r = 1 − (1 − Ur)(1 − Uv) = 1 − (0,770)(0,496) = 0,618 = 61,8%</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>(a) Ur ≈ 23%; (b) Uv,r ≈ 62%</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (8 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-soal-14-10"><h4>Soal 14.10</h4><div class="box soal"><p>Lempung tebal 3,05 m, drainase atas dan bawah. Cvr = Cv = 39,02 cm²/hari; rw = 203 mm; de = 1,83 m; tanpa smear. Perkirakan derajat konsolidasi gabungan pada t = 0,2; 0,4; 0,8; dan 1 tahun.</p></div><div class="steps" data-n="5"><div class="step"><p>n = de/(2rw) = 1830/406 = 4,507</p></div><div class="step"><p>Tanpa smear: m = n²/(n²−1)·ln n − (3n² − 1)/(4n²) = (20,31/19,31)(1,5057) − (59,94/81,26) = 1,5837 − 0,7377 = 0,846</p></div><div class="step"><p>Hdr = 305/2 = 152,5 cm; de = 183 cm. Rumus: Tr = Cv·t/de², Ur = 1 − e^(−8Tr/m), Tv = Cv·t/Hdr², Uv dari tabel Tv–U (atau √(4Tv/π) bila U &lt; 60%).</p><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>t (tahun)</strong></th>
+<th><strong>t (hari)</strong></th>
+<th><strong>Tr</strong></th>
+<th><strong>Ur</strong></th>
+<th><strong>Tv</strong></th>
+<th><strong>Uv</strong></th>
+<th><strong>Uv,r = 1−(1−Ur)(1−Uv)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,2</td>
+<td>73</td>
+<td>0,085</td>
+<td>55,3%</td>
+<td>0,122</td>
+<td>39,5%</td>
+<td><strong>72,9%</strong></td>
+</tr>
+<tr>
+<td>0,4</td>
+<td>146</td>
+<td>0,170</td>
+<td>80,0%</td>
+<td>0,245</td>
+<td>55,7%</td>
+<td><strong>91,1%</strong></td>
+</tr>
+<tr>
+<td>0,8</td>
+<td>292</td>
+<td>0,340</td>
+<td>96,0%</td>
+<td>0,490</td>
+<td>75,8%</td>
+<td><strong>99,0%</strong></td>
+</tr>
+<tr>
+<td>1,0</td>
+<td>365</td>
+<td>0,425</td>
+<td>98,2%</td>
+<td>0,612</td>
+<td>82,1%</td>
+<td><strong>99,7%</strong></td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><figure class="pic"><img src="img/g26.webp" alt="Gambar 26. Perkembangan derajat konsolidasi: radial jauh lebih cepat daripada vertikal." loading="lazy"><figcaption>Gambar 26. Perkembangan derajat konsolidasi: radial jauh lebih cepat daripada vertikal.</figcaption></figure></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>t = 0,2 th: ±73%; 0,4 th: ±91%; 0,8 th: ±99%; 1 th: ±99,7%</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (5 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<h2 class="part">BAGIAN D — Contoh Soal dari Materi PPT (Kuliah Konsolidasi dan Praktikum)</h2>
+<p>Slide kuliah dan praktikum hanya berisi satu contoh bergambar (penentuan p'c dengan cara Casagrande dan dua grafik Cv). Supaya semua rumus di PPT terlatih, di bawah ini setiap rumus diberi satu contoh soal lengkap. Angka t50 = 13,6 menit dan t90 = 52,6 menit diambil dari grafik di slide.</p>
+<h3>D1. Konsolidasi (slide kuliah Konsolidasi-2)</h3>
+<article class="prob" id="p-contoh-k1-penurunan-lempung-nc"><h4>Contoh K1 — Penurunan lempung NC</h4><div class="box soal"><p>Lempung NC tebal 6 m; e0 = 0,95; Cc = 0,35; tegangan efektif di tengah lapisan p'0 = 80 kPa; tambahan tegangan pondasi Δp = 60 kPa. Hitung penurunan konsolidasi primer.</p></div><div class="steps" data-n="2"><div class="step"><p>S = Cc · H/(1+e0) · log[(p'0 + Δp)/p'0] = 0,35 × 6/1,95 × log(140/80) = 1,077 × 0,2430 = 0,262 m</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>S ≈ 0,26 m = 26 cm</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (2 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-contoh-k2-penurunan-lempung-oc"><h4>Contoh K2 — Penurunan lempung OC</h4><div class="box soal"><p>Lempung yang sama tetapi overconsolidated: p'c = 110 kPa, Cr = 0,06. Hitung OCR dan penurunan.</p></div><div class="steps" data-n="6"><div class="step"><p>OCR = p'c/p'0 = 110/80 = 1,375 &gt; 1 → OC</p></div><div class="step"><p>p'1 = 80 + 60 = 140 kPa &gt; p'c = 110 kPa, jadi pakai rumus dua bagian (recompression lalu kompresi murni):</p></div><div class="step"><p>S = Cr·H/(1+e0)·log(p'c/p'0) + Cc·H/(1+e0)·log(p'1/p'c)</p></div><div class="step"><p>S = 0,06(6)/1,95 · log(110/80) + 0,35(6)/1,95 · log(140/110) = 0,1846(0,1383) + 1,0769(0,1047) = 0,0255 + 0,1128 = 0,138 m</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>OCR = 1,375; S ≈ 0,138 m (hampir setengah dari tanah NC, karena sebagian beban hanya "mengulang" tegangan masa lalu).</p></div></div><div class="step"><figure class="pic"><img src="img/g27.webp" alt="Gambar 27. Grafik e–log p': tekanan prakonsolidasi p'c (contoh slide: 275 kPa, e0 = 0,91) " loading="lazy"><figcaption>Gambar 27. Grafik e–log p': tekanan prakonsolidasi p'c (contoh slide: 275 kPa, e0 = 0,91) dan garis kurva lapangan B–C melalui 0,42e0.</figcaption></figure></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (6 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-contoh-k3-cv-dari-grafik-di-slide"><h4>Contoh K3 — Cv dari grafik di slide</h4><div class="box soal"><p>Dari grafik slide: metode log-waktu memberi t50 = 13,6 menit, metode akar-waktu memberi t90 = 52,6 menit. Tinggi rata-rata sampel 25,4 mm dengan drainase atas-bawah (diasumsikan karena tidak tertulis). Hitung Cv dengan kedua metode.</p></div><div class="steps" data-n="4"><div class="step"><p>Ht = ½ × 2,54 cm = 1,27 cm → Ht² = 1,613 cm²</p></div><div class="step"><p>Log-waktu: Cv = 0,197 Ht²/t50 = 0,197 × 1,613/13,6 = 0,0234 cm²/menit</p></div><div class="step"><p>Akar-waktu: Cv = 0,848 Ht²/t90 = 0,848 × 1,613/52,6 = 0,0260 cm²/menit</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>Cv ≈ 0,023 (log-waktu) dan 0,026 cm²/menit (akar-waktu). Dua metode biasanya berbeda sedikit; metode akar-waktu cenderung lebih besar.</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (4 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-contoh-k4-waktu-penurunan-di-lapangan"><h4>Contoh K4 — Waktu penurunan di lapangan</h4><div class="box soal"><p>Lempung di lapangan tebal 6 m dengan drainase atas-bawah, Cv = 0,0234 cm²/menit. Berapa waktu untuk mencapai U = 50% dan U = 90%? Berapa U setelah 1 tahun?</p></div><div class="steps" data-n="5"><div class="step"><p>Hdr = 6/2 = 3 m = 300 cm</p></div><div class="step"><p>t50 = Tv·Hdr²/Cv = 0,197 × 90.000/0,0234 = 757.700 menit = 526 hari ≈ 1,44 tahun</p></div><div class="step"><p>t90 = 0,848 × 90.000/0,0234 = 3.261.500 menit = 2.265 hari ≈ 6,2 tahun</p></div><div class="step"><p>1 tahun = 525.600 menit → Tv = 0,0234 × 525.600/90.000 = 0,137 → U = √(4Tv/π) = 41,7%</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>t50 ≈ 1,44 tahun; t90 ≈ 6,2 tahun; U(1 tahun) ≈ 42%</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (5 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-contoh-k5-konsolidasi-sekunder"><h4>Contoh K5 — Konsolidasi sekunder</h4><div class="box soal"><p>Lapisan 6 m; Cα = 0,02; ep (akhir primer) = 0,85; konsolidasi primer selesai t1 = 2 tahun. Hitung penurunan sekunder sampai t2 = 10 tahun.</p></div><div class="steps" data-n="2"><div class="step"><p>Ss = H·Cα/(1+ep)·log(t2/t1) = 6 × 0,02/1,85 × log(10/2) = 0,0649 × 0,699 = 0,045 m</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>Ss ≈ 4,5 cm</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (2 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<h3>D2. Praktikum (UTS)</h3>
+<article class="prob" id="p-contoh-p1-kadar-air-dan-kepadatan-core-c"><h4>Contoh P1 — Kadar air dan kepadatan core cutter</h4><div class="box soal"><p>Cawan M1 = 20 g; cawan + tanah basah M2 = 75 g; cawan + tanah kering M3 = 65 g. Core cutter: volume 1.000 cm³, berat tanah basah 1.850 g. Hitung w, γb, γd, e, dan S (Gs = 2,65).</p></div><div class="steps" data-n="4"><div class="step"><p>w = (M2 − M3)/(M3 − M1) = 10/45 = 22,2%</p></div><div class="step"><p>ρb = 1.850/1.000 = 1,85 g/cm³ (γb = 18,15 kN/m³) ; ρd = 1,85/(1 + 0,222) = 1,514 g/cm³</p></div><div class="step"><p>e = Gs·ρw/ρd − 1 = 2,65/1,514 − 1 = 0,751 ; S = w·Gs/e = 78,4%</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>w = 22,2%; ρd = 1,514 g/cm³; e = 0,751; S = 78,4%</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (4 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-contoh-p2-berat-jenis-piknometer"><h4>Contoh P2 — Berat jenis (piknometer)</h4><div class="box soal"><p>Ma = 30,0 g; Mb = 45,0 g; Mc = 89,4 g; Md = 80,0 g (suhu 25 °C, faktor koreksi K = 0,9989). Hitung Gs.</p></div><div class="steps" data-n="2"><div class="step"><p>Gs = (Mb − Ma)/[(Mb − Ma) − (Mc − Md)] = 15/(15 − 9,4) = 15/5,6 = 2,679 ; Gs20 = 2,679 × 0,9989 = 2,676</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>Gs ≈ 2,68 (wajar untuk tanah lempung/lanau)</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (2 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-contoh-p3-proktor-standar"><h4>Contoh P3 — Proktor standar</h4><div class="box soal"><p>Volume silinder 943 cm³. Berat tanah basah dalam silinder (W2 − W1) dan kadar air lima percobaan: 1.720 g (8%), 1.850 g (10%), 1.960 g (12%), 1.990 g (14%), 1.950 g (16%). Tentukan w_opt dan γd maks. Gs = 2,65.</p></div><div class="steps" data-n="3"><div class="step"><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>No</strong></th>
+<th><strong>W2−W1 (g)</strong></th>
+<th><strong>w (%)</strong></th>
+<th><strong>ρb = W/V (g/cm³)</strong></th>
+<th><strong>ρd = ρb/(1+w) (g/cm³)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1.720</td>
+<td>8</td>
+<td>1,824</td>
+<td>1,689</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1.850</td>
+<td>10</td>
+<td>1,962</td>
+<td>1,783</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.960</td>
+<td>12</td>
+<td>2,078</td>
+<td>1,856</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1.990</td>
+<td>14</td>
+<td>2,110</td>
+<td>1,851</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1.950</td>
+<td>16</td>
+<td>2,068</td>
+<td>1,783</td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><figure class="pic"><img src="img/g28.webp" alt="Gambar 28. Kurva pemadatan Contoh P3." loading="lazy"><figcaption>Gambar 28. Kurva pemadatan Contoh P3.</figcaption></figure></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>w_opt ≈ 12,9%; ρd maks ≈ 1,856 g/cm³ (γd maks ≈ 18,20 kN/m³)</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (3 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-contoh-p4-sandcone"><h4>Contoh P4 — Sandcone</h4><div class="box soal"><p>M1 = 6.000 g; M2 = 2.700 g; pasir di corong M7 = 1.500 g; kepadatan pasir γ1 = 1,45 g/cm³; berat tanah galian W3 = 2.850 g; w = 12%. Bandingkan dengan ρd maks Proktor P3.</p></div><div class="steps" data-n="4"><div class="step"><p>V1 = (M1 − M2 − M7)/γ1 = (6.000 − 2.700 − 1.500)/1,45 = 1.241,4 cm³</p></div><div class="step"><p>γb = W3/V1 = 2.850/1.241,4 = 2,296 g/cm³ ; γd = γb/(1+w) = 2,050 g/cm³</p></div><div class="step"><p>RC = 2,050/1,856 = 110,5%</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>γd lapangan ≈ 2,050 g/cm³; RC ≈ 110% (memenuhi syarat ≥ 95% bila spesifikasi demikian).</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (4 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-contoh-p5-gradasi-cu-dan-cc"><h4>Contoh P5 — Gradasi: Cu dan Cc</h4><div class="box soal"><p>Dari kurva gradasi: D10 = 0,15 mm; D30 = 0,40 mm; D60 = 1,20 mm. Apakah bergradasi baik?</p></div><div class="steps" data-n="2"><div class="step"><p>Cu = D60/D10 = 1,20/0,15 = 8,0 ; Cc = D30²/(D10·D60) = 0,16/0,18 = 0,89</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>Cu = 8 (≥ 6, OK untuk pasir) tetapi Cc = 0,89 &lt; 1 → <strong>bergradasi buruk (SP)</strong>.</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (2 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-contoh-p6-batas-cair-dan-plastis"><h4>Contoh P6 — Batas cair dan plastis</h4><div class="box soal"><p>Uji Casagrande: 35 ketukan w = 38,0%; 27 ketukan w = 40,2%; 19 ketukan w = 43,1%. Batas plastis 22,5%. Tentukan LL, PI, dan klasifikasi.</p></div><div class="steps" data-n="3"><div class="step"><figure class="pic"><img src="img/g29.webp" alt="Gambar 29. Kurva aliran: LL dibaca pada 25 ketukan." loading="lazy"><figcaption>Gambar 29. Kurva aliran: LL dibaca pada 25 ketukan.</figcaption></figure></div><div class="step"><p>LL ≈ 40,8% ; PI = 40,8 − 22,5 = 18,3% ; garis A = 0,73(40,8 − 20) = 15,2</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>PI = 18,3 &gt; garis A (15,2), LL &lt; 50 → <strong>CL</strong> (lempung plastisitas rendah).</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (3 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<h3>D3. Praktikum (UAS)</h3>
+<article class="prob" id="p-contoh-p7-permeabilitas-constant-head-da"><h4>Contoh P7 — Permeabilitas constant head dan falling head</h4><div class="box soal"><p>(a) Constant head: Q = 350 cm³ dalam t = 60 s; L = 15 cm; h = 40 cm; diameter sampel 7,5 cm. (b) Falling head: a = 0,5 cm²; A = 30 cm²; L = 10 cm; h1 = 100 cm turun ke h2 = 60 cm dalam 3.600 s.</p></div><div class="steps" data-n="3"><div class="step"><p>(a) A = π(7,5)²/4 = 44,18 cm² ; k = QL/(hAt) = 350×15/(40×44,18×60) = 4,95×10⁻² cm/s</p></div><div class="step"><p>(b) k = 2,303·aL/(At)·log(h1/h2) = 2,303 × 0,5 × 10/(30 × 3.600) × log(100/60) = 23,65×10⁻⁶ cm/s</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>(a) k ≈ 4,95×10⁻² cm/s → pasir; (b) k ≈ 23,65×10⁻⁶ cm/s → lanau/lempung. Ingat: hasil dikoreksi ke k15.</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (3 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-contoh-p8-geser-langsung"><h4>Contoh P8 — Geser langsung</h4><div class="box soal"><p>Sampel 6 cm × 6 cm (A = 36 cm² = 0,0036 m²). Gaya normal dan gaya geser maksimum: N = 0,18 kN → T = 0,104 kN; N = 0,36 kN → T = 0,182 kN; N = 0,54 kN → T = 0,260 kN. Tentukan c dan φ.</p></div><div class="steps" data-n="4"><div class="step"><div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>N (kN)</strong></th>
+<th><strong>σ = N/A (kPa)</strong></th>
+<th><strong>T (kN)</strong></th>
+<th><strong>τ = T/A (kPa)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,18</td>
+<td>50,0</td>
+<td>0,104</td>
+<td>28,9</td>
+</tr>
+<tr>
+<td>0,36</td>
+<td>100,0</td>
+<td>0,182</td>
+<td>50,6</td>
+</tr>
+<tr>
+<td>0,54</td>
+<td>150,0</td>
+<td>0,260</td>
+<td>72,2</td>
+</tr>
+</tbody>
+</table></div></div><div class="step"><figure class="pic"><img src="img/g30.webp" alt="Gambar 30. Garis keruntuhan uji geser langsung." loading="lazy"><figcaption>Gambar 30. Garis keruntuhan uji geser langsung.</figcaption></figure></div><div class="step"><p>kemiringan = (72,2 − 28,9)/(150 − 50) = 0,433 → φ = 23,4° ; c = 28,9 − 50(0,433) = 7,2 kPa</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>c ≈ 7,2 kPa; φ ≈ 23°</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (4 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-contoh-p9-ucs"><h4>Contoh P9 — UCS</h4><div class="box soal"><p>Sampel lempung: D = 3,8 cm; L = 7,6 cm. Saat runtuh P = 0,25 kN dan ΔL = 0,76 cm. Hitung qu, cu, dan konsistensinya.</p></div><div class="steps" data-n="3"><div class="step"><p>A0 = π(3,8)²/4 = 11,34 cm² ; ε = 0,76/7,6 = 0,10 ; A = A0/(1 − ε) = 12,60 cm²</p></div><div class="step"><p>qu = P/A = 0,25 kN/0,001260 m² = 198,4 kPa ; cu = qu/2 = 99,2 kPa</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>qu ≈ 198 kPa → konsistensi <strong>kaku</strong> (100–200 kPa); cu ≈ 99 kPa</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (3 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<article class="prob" id="p-contoh-p10-sondir"><h4>Contoh P10 — Sondir</h4><div class="box soal"><p>Ac = Api = 10 cm²; As = 150 cm². Pada kedalaman 2,0 m: Cw = 4.000 kPa; Tw = 5.200 kPa. Interval 20 cm. Hitung qc, fs, FR, dan tambahan geseran total.</p></div><div class="steps" data-n="5"><div class="step"><p>qc = Cw·Api/Ac = 4.000 × 10/10 = 4.000 kPa (= 40 kg/cm²)</p></div><div class="step"><p>Kw = Tw − Cw = 1.200 kPa ; fs = Kw·Api/As = 1.200 × 10/150 = 80 kPa</p></div><div class="step"><p>FR = fs/qc × 100% = 80/4.000 × 100% = 2,0%</p></div><div class="step"><p>ΔTf = fs × interval = 80 kPa × 0,20 m = 16 kN/m (dijumlahkan dengan nilai interval sebelumnya)</p></div><div class="step"><div class="box jawab"><b class="bl">Jawaban akhir</b><p>qc = 4.000 kPa; fs = 80 kPa; FR = 2% (peralihan pasir kelanauan/lanau); ΔTf = 16 kN/m</p></div></div></div><div class="pctl"><button class="btn next">Langkah berikutnya</button><button class="btn ghost all">Tampilkan semua (5 langkah)</button><button class="btn ghost hide">Tutup</button></div></article>
+<h2 class="part">LAMPIRAN — Ringkasan Rumus</h2>
+<div class="scroll"><table class="tb">
+
+<thead>
+<tr>
+<th><strong>Topik</strong></th>
+<th><strong>Rumus</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tegangan</td>
+<td>σ = Σγh ; u = γw·hw ; σ' = σ − u ; γ' = γsat − γw</td>
+</tr>
+<tr>
+<td>Fase tanah</td>
+<td>S·e = w·Gs ; γd = Gs·γw/(1+e) = γ/(1+w) ; γsat = (Gs+e)γw/(1+e) ; n = e/(1+e)</td>
+</tr>
+<tr>
+<td>Mohr</td>
+<td>C = (σ1+σ3)/2 ; R = (σ1−σ3)/2 ; σ1 = σ3 tan²(45+φ/2) + 2c tan(45+φ/2) ; θf = 45 + φ/2</td>
+</tr>
+<tr>
+<td>p–q</td>
+<td>sin φ = tan α ; c = a/cos φ</td>
+</tr>
+<tr>
+<td>UCS/UU</td>
+<td>A = A0/(1−ε) ; cu = qu/2</td>
+</tr>
+<tr>
+<td>Piping</td>
+<td>i = Δh/L ; icr = (Gs−1)/(1+e) ; FS = icr/iexit</td>
+</tr>
+<tr>
+<td>Lereng tak hingga</td>
+<td>FS = [c' + γ'H cos²β tanφ']/[γsat H sinβ cosβ] (jenuh, rembesan sejajar)</td>
+</tr>
+<tr>
+<td>Filter</td>
+<td>D15f/D85s ≤ 4–5 ; D15f/D15s ≥ 4–5</td>
+</tr>
+<tr>
+<td>Permeabilitas</td>
+<td>Constant: k = QL/(hAt) ; Falling: k = 2,303 aL/(At) log(h1/h2)</td>
+</tr>
+<tr>
+<td>Konsolidasi</td>
+<td>S = Cc H/(1+e0) log(p1/p0) ; Tv = Cv t/Hdr² ; Cv = 0,197Ht²/t50 = 0,848Ht²/t90</td>
+</tr>
+<tr>
+<td>Sekunder</td>
+<td>Ss = H Cα/(1+ep) log(t2/t1)</td>
+</tr>
+<tr>
+<td>Sand drain</td>
+<td>Ur = 1 − exp(−8Tr/m) ; Tr = Cvr t/de² ; Uvr = 1 − (1−Ur)(1−Uv)</td>
+</tr>
+<tr>
+<td>Pemadatan</td>
+<td>RC = γd/γdmaks ; Dr = (γd−γmin)γmax/[(γmax−γmin)γd]</td>
+</tr>
+</tbody>
+</table></div>
+</div></div>
+</section>
+</main>
+<footer class="band"><div class="wrap">
+<p><b>Mektan Gampang</b> · Ringkasan belajar SIL2213 Mekanika Tanah, disusun dari slide praktikum (Heriansyah Putra dkk.), kuliah Konsolidasi-2 (Erizal), dan Das, Principles of Foundation Engineering. Rumus bertanda (†) adalah tambahan dari buku teks; cek ke dosen/asisten bila format berbeda.</p>
+<p>Konvensi: γw = 9,81 kN/m³ · kPa = kN/m² · koma = desimal.</p>
+</div></footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/charts.js"></script>
+</body>
+</html>
